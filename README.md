@@ -4,6 +4,12 @@ MVP académico para Android 10 (API 29) o superior. Permite tomar o elegir una f
 
 La ruta de análisis Android usa un intérprete TensorFlow Lite (LiteRT) incluido en el APK. CropScan necesita un modelo de campo y su umbral para emitir un resultado. Si faltan esos archivos, conserva la vista previa y muestra un mensaje de error. El selector de imágenes y la cámara pueden crear archivos temporales en la caché de Android.
 
+## Entrega académica
+
+- APK de CropScan Experimental (custodia privada) y [pruebas del MVP](docs/mvp/INFORME_MVP.md). La versión experimental usa la CNN v1 y se verificó sin Internet en un emulador Android. El estado no concluyente está disponible como simulación.
+- [Informe técnico de Machine Learning](model/experiments/INFORME_FINAL_ML.md), [análisis de errores](model/experiments/cnn_900_error_analysis/ANALISIS_ERRORES.md) y [comparación de CNN v1 y v2](model/experiments/cnn_balanced_run_02/COMPARACION_MODELOS.md).
+- [Auditoría y manifiestos de los datasets experimentales](model/dataset-queresa/experimentos/README.md).
+
 ## Entrenar y empacar el modelo
 
 Para acreditar el MVP se requieren fotos autorizadas de hojas y frutos de palta Naval de Huaral, con etiquetas revisadas por un especialista y trazabilidad por unidad productiva. El conjunto debe tener al menos 600 imágenes etiquetadas y al menos 90 % con nitidez, encuadre y trazabilidad aprobados. Registra la procedencia, el permiso y la revisión de cada lote en la bitácora de campo.

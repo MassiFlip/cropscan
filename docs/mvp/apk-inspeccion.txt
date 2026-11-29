@@ -1,0 +1,5 @@
+﻿package: name='pe.edu.cropscan.experimental' versionCode='1' versionName='0.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+uses-permission: name='android.permission.CAMERA'
+uses-permission: name='pe.edu.cropscan.experimental.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
+TFLite SHA-256: 90FEB048C071A71E9DE693B30915121D90D153FC310D7F71E16EBA6E48A9C0D0

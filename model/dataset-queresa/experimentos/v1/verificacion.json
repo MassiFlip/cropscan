@@ -1,0 +1,51 @@
+{
+  "archivos": 900,
+  "por_clase": {
+    "con_queresa": 450,
+    "sanas": 450
+  },
+  "por_particion": {
+    "sanas": {
+      "train": {
+        "original": 252,
+        "duplicada": 0,
+        "aumentada": 106
+      },
+      "validation": {
+        "original": 7,
+        "duplicada": 0,
+        "aumentada": 0
+      },
+      "test": {
+        "original": 85,
+        "duplicada": 0,
+        "aumentada": 0
+      }
+    },
+    "con_queresa": {
+      "train": {
+        "original": 4,
+        "duplicada": 0,
+        "aumentada": 444
+      },
+      "validation": {
+        "original": 1,
+        "duplicada": 0,
+        "aumentada": 0
+      },
+      "test": {
+        "original": 1,
+        "duplicada": 0,
+        "aumentada": 0
+      }
+    }
+  },
+  "grupos_originales": 7,
+  "sha256_unicos": 900,
+  "semilla": 42,
+  "sha256_inventario_original": "4f5367aa365524e2ad336dca80dd9f432f42df01be8294b2762a94db10d21119",
+  "exclusiones_etiquetadas": {
+    "sanas/captura_1e6521b2fc72.jpg": "Probable recodificación de la toma captura_3387b613e0f5, conservada como representante.",
+    "sanas/captura_f021d1cde26d.jpg": "Coincidencia visual con captura_5cffa7899a2d, cuya etiqueta está en conflicto."
+  }
+}

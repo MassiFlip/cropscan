@@ -14,7 +14,7 @@
 | Ejecutar y mostrar una inferencia offline en Android | APK experimental con v1 probado en Pixel 7 emulado, Android API 36. HU-01 a HU-05 verificadas. HU-06 verificada como simulación manual. | Verificado en emulador |
 | Validar el comportamiento y medir tiempos en un teléfono físico | Los registros de Android indican que ADB solo detectó el emulador. | Pendiente |
 
-[Requisitos del proyecto](../../README.md) · [Inventario y procedencia](../dataset-queresa/README.md) · [Informe del MVP](../../.tooling/mvp-demo/INFORME_MVP.md).
+[Requisitos del proyecto](../../README.md) · [Inventario y procedencia](../dataset-queresa/README.md) · [Informe del MVP](../../docs/mvp/INFORME_MVP.md).
 
 ## 2. Datos, arquitectura y pipeline
 
@@ -33,7 +33,7 @@
 
 Se verificaron etiquetas, archivos, hashes y linaje de las variantes. Los siete grupos registrados quedaron confinados a una partición. No se incorporó ninguna de las 22 fotos pendientes de Drive. Las 94 fotos de validación y prueba coincidieron entre corridas por archivo, grupo, etiqueta y tensor preprocesado. Los aumentos positivos derivaron de tres fotos del mismo grupo de Casma, con 148 variantes por foto en v1 y 118 en v2. Una cuarta positiva de entrenamiento, de una fuente histórica de Queensland, se usó como original. V2 balanceó solo entrenamiento, con 358 archivos por clase y cero duplicados exactos.
 
-[Registro v1](cnn_900_run_01/status.json) · [Registro v2](cnn_balanced_run_02/status.json) · [Detalle de preparación v1](cnn_900_run_01/INFORME.md).
+[Registro v1](cnn_900_run_01/status.json) · [Registro v2](cnn_balanced_run_02/status.json) · [Detalle de preparación v1](cnn_900_run_01/INFORME.md) · [Auditoría y manifiestos](../dataset-queresa/experimentos/README.md).
 
 ### Entrenamiento y conversión
 
@@ -81,20 +81,20 @@ El recall de queresa mide la proporción de positivos reales que se detectan. Un
 
 ## 4. TensorFlow Lite, Android y pruebas del MVP
 
-**Equivalencia local.** En CPU, Keras y TFLite v1 coincidieron en las 86 clases predichas en prueba, con diferencia máxima de 0,000334 entre puntuaciones. Para v2 coincidieron en las 94 fotos de validación y prueba y la diferencia máxima fue 0,002402. El APK experimental sigue usando v1. [Métricas v1](cnn_900_error_analysis/metricas.json) · [Métricas v2](cnn_balanced_run_02/comparacion.json) · [Inspección del APK final](../../.tooling/mvp-demo/apk-inspeccion.txt).
+**Equivalencia local.** En CPU, Keras y TFLite v1 coincidieron en las 86 clases predichas en prueba, con diferencia máxima de 0,000334 entre puntuaciones. Para v2 coincidieron en las 94 fotos de validación y prueba y la diferencia máxima fue 0,002402. El APK experimental sigue usando v1. [Métricas v1](cnn_900_error_analysis/metricas.json) · [Métricas v2](cnn_balanced_run_02/comparacion.json) · [Inspección del APK final](../../docs/mvp/apk-inspeccion.txt).
 
 **Prueba técnica de Android.** Flutter usa un canal Kotlin con LiteRT bajo el paquete experimental `pe.edu.cropscan.experimental`. Android corrige la orientación al decodificar, solicita sRGB, ajusta a 160 × 160 y entrega RGB en el mismo rango que el entrenamiento. En Pixel 7 emulado, API 36 y x86_64, se probaron dos PNG con píxeles idénticos a los de referencia en Python, en dos tandas por foto. Las salidas fueron repetibles y su diferencia máxima frente a Python fue aproximadamente 3,6 × 10⁻⁹. Las medianas de inferencia nativa oscilaron entre 0,436 y 0,987 ms. Cada tanda tuvo tres calentamientos y diez mediciones, con dos hilos de CPU. Los tiempos excluyen carga y preparación de imagen. El JPEG original produjo una pequeña variación al redimensionarse con Android. Las mediciones corresponden a la prueba de integración anterior a la verificación final del MVP y quedan pendientes en teléfono físico. [Prueba Android](ANDROID_EXPERIMENTAL.md) · [Registro de las cuatro tandas](cnn_900_run_01/android_emulator.json).
 
-**Prueba final del MVP.** El APK final incorporó el mismo TFLite de v1 y ejecutó el flujo en modo avión, sin Wi-Fi, datos móviles ni permiso `INTERNET`. Las pantallas de CropScan mantuvieron el aviso **MODELO EXPERIMENTAL — RESULTADOS NO VALIDADOS**. El análisis estático de Flutter concluyó sin incidencias y pasaron 16 pruebas automatizadas. La denegación de cámara y la cancelación del selector se verificaron en el emulador. La imagen ilegible y el modelo ausente se cubrieron en pruebas automatizadas, con servicio simulado para el modelo ausente. [Informe del MVP](../../.tooling/mvp-demo/INFORME_MVP.md) · [Pruebas](../../.tooling/mvp-demo/tests-verificado.log) · [Análisis estático](../../.tooling/mvp-demo/analyze-verificado.log) · [Evidencias verificadas](../../.tooling/mvp-demo/verificacion-evidencias.json).
+**Prueba final del MVP.** El APK final incorporó el mismo TFLite de v1 y ejecutó el flujo en modo avión, sin Wi-Fi, datos móviles ni permiso `INTERNET`. Las pantallas de CropScan mantuvieron el aviso **MODELO EXPERIMENTAL — RESULTADOS NO VALIDADOS**. El análisis estático de Flutter concluyó sin incidencias y pasaron 16 pruebas automatizadas. La denegación de cámara y la cancelación del selector se verificaron en el emulador. La imagen ilegible y el modelo ausente se cubrieron en pruebas automatizadas, con servicio simulado para el modelo ausente. [Informe del MVP](../../docs/mvp/INFORME_MVP.md) · [Pruebas](../../docs/mvp/tests-verificado.log) · [Análisis estático](../../docs/mvp/analyze-verificado.log) · Evidencias verificadas (custodia privada).
 
 | Historia | Resultado verificado | Evidencia |
 | --- | --- | --- |
-| HU-01 · Tomar foto | Solicitud, denegación, reintento y concesión de permiso. Captura de la escena virtual y retorno a la vista previa. | [Denegación](../../.tooling/mvp-demo/evidencias/03_camara_denegada.png) · [Captura devuelta](../../.tooling/mvp-demo/evidencias/06_preview_camara.png) |
-| HU-02 · Elegir desde galería | Selección de una foto local con el emulador en modo avión. | [Selector](../../.tooling/mvp-demo/evidencias/07_selector_galeria.png) |
-| HU-03 · Previsualizar y cambiar | La vista previa conserva la foto al cancelar y muestra la nueva al reemplazarla. | [Cancelación](../../.tooling/mvp-demo/evidencias/08_cancelar_cambio.png) · [Reemplazo](../../.tooling/mvp-demo/evidencias/09_preview_galeria.png) |
-| HU-04 · Analizar offline | Inferencia local con v1 sin conexión. | [Estado de red](../../.tooling/mvp-demo/estado-emulador.json) · [Resultado](../../.tooling/mvp-demo/evidencias/10_resultado_offline.png) |
-| HU-05 · Mostrar resultados | Visualización de ambas puntuaciones con aviso experimental. | [Jerarquía de pantalla](../../.tooling/mvp-demo/evidencias/10_resultado_offline.xml) |
-| HU-06 · Mostrar estado no concluyente | Simulación manual identificada en pantalla. Oculta los valores y permite volver a las mismas puntuaciones. Falta un umbral validado para activar el estado automáticamente. | [Simulación](../../.tooling/mvp-demo/evidencias/11_no_concluyente_demo.png) · [Retorno](../../.tooling/mvp-demo/evidencias/12_volver_probabilidades.png) |
+| HU-01 · Tomar foto | Solicitud, denegación, reintento y concesión de permiso. Captura de la escena virtual y retorno a la vista previa. | Denegación (custodia privada) · Captura devuelta (custodia privada) |
+| HU-02 · Elegir desde galería | Selección de una foto local con el emulador en modo avión. | Selector (custodia privada) |
+| HU-03 · Previsualizar y cambiar | La vista previa conserva la foto al cancelar y muestra la nueva al reemplazarla. | Cancelación (custodia privada) · Reemplazo (custodia privada) |
+| HU-04 · Analizar offline | Inferencia local con v1 sin conexión. | [Estado de red](../../docs/mvp/estado-emulador.json) · Resultado (custodia privada) |
+| HU-05 · Mostrar resultados | Visualización de ambas puntuaciones con aviso experimental. | Jerarquía de pantalla (custodia privada) |
+| HU-06 · Mostrar estado no concluyente | Simulación manual identificada en pantalla. Oculta los valores y permite volver a las mismas puntuaciones. Falta un umbral validado para activar el estado automáticamente. | Simulación (custodia privada) · Retorno (custodia privada) |
 
 ## 5. Riesgos pendientes y acciones correctivas propuestas
 

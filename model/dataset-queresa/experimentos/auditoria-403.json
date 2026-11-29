@@ -1,0 +1,44 @@
+{
+  "sha256_manifiesto": "cee037fa9711566092edede4404b8ce8847b4b0b3a80cddcdc7c59383558b6a0",
+  "clases": {
+    "sanas": 346,
+    "con_queresa": 6,
+    "por_revisar": 51
+  },
+  "por_cola": {
+    "revision_tecnica": {
+      "con_queresa": 3,
+      "por_revisar": 35,
+      "sanas": 250
+    },
+    "validacion_agronomica": {
+      "con_queresa": 3,
+      "por_revisar": 16,
+      "sanas": 96
+    }
+  },
+  "alertas_tecnicas": {
+    "lado_menor_224_px": 1,
+    "observacion_visual": 33,
+    "sin_color": 1,
+    "parecido_visual": 20,
+    "fondo_claro_o_sobreexposicion": 237
+  },
+  "alertas_agronomicas": {
+    "sin_validacion_agronomica_del_proyecto": 403,
+    "sin_parcela_identificada": 403,
+    "lugar_de_captura_sin_documentar": 146,
+    "variedad_sin_documentar": 147,
+    "etiqueta_de_fuente": 352,
+    "variedad_distinta_de_naval": 256,
+    "origen_de_captura_sin_documentar": 49,
+    "permiso_sin_documentar": 49,
+    "sin_etiqueta": 49,
+    "etiquetas_en_conflicto": 2
+  },
+  "pares": {
+    "parecido_visual": 10
+  },
+  "archivos_sin_manifiesto": 0,
+  "archivos_en_disco": 403
+}
