@@ -2,6 +2,7 @@
 .flutter-plugins-dependencies
 .idea/
 .tooling/
+field-data-private/
 build/
 coverage/
 *.iml
@@ -12,7 +13,22 @@ android/key.properties
 android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
 *.jks
 *.keystore
+.env
+.env.*
+!.env.example
 __pycache__/
 *.py[cod]
 hs_err_pid*.log
 replay_pid*.log
+
+# Exportaciones técnicas con rutas locales, fichas por fotografía y pesos experimentales
+/model/experiments/cnn_900_*/ejecucion.log
+/model/experiments/cnn_900_*/status.json
+/model/experiments/cnn_900_*/*.keras
+/model/experiments/cnn_900_*/*.tflite
+/model/experiments/cnn_900_*/inventario_originales.csv
+/model/experiments/cnn_900_*/predicciones_*.csv
+/model/experiments/cnn_900_finetuning_run_04/verificacion_final.json
+/model/experiments/cnn_900_ampliacion_run_06/verificacion_checkpoint.json
+/model/experiments/inferencia_conservadora/predicciones.csv
+/model/experiments/inferencia_conservadora/roi_manual.csv

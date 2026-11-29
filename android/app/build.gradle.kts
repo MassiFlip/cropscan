@@ -11,6 +11,10 @@ val dartDefines = providers.gradleProperty("dart-defines").orNull
     .orEmpty()
 val prototype = "CROPSCAN_PROTOTYPE=true" in dartDefines
 val experimental = "CROPSCAN_EXPERIMENTAL=true" in dartDefines
+val fieldData = "CROPSCAN_FIELD_DATA=true" in dartDefines
+require(!fieldData || (!prototype && !experimental)) {
+    "Build the field data variant separately."
+}
 require(!experimental || (!prototype && "CROPSCAN_DEMO=true" !in dartDefines)) {
     "Build CropScan Experimental separately from the prototype and demo."
 }
@@ -44,11 +48,13 @@ android {
 
     defaultConfig {
         applicationId = when {
+            fieldData -> "pe.edu.cropscan.field"
             experimental -> "pe.edu.cropscan.experimental"
             prototype -> "pe.edu.cropscan.prototype"
             else -> "pe.edu.cropscan"
         }
         manifestPlaceholders["appLabel"] = when {
+            fieldData -> "CropScan Campo"
             experimental -> "CropScan Experimental"
             prototype -> "CropScan Prototipo"
             else -> "CropScan"

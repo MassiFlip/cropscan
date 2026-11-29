@@ -1,0 +1,15 @@
+{
+  "class_order": [
+    "no_visible_signs",
+    "possible_scale"
+  ],
+  "same_keras_architecture": true,
+  "weights_match_record_after_reload": true,
+  "internal_rescaling_1_255": true,
+  "healthy_transitions": {
+    "1->1": 55,
+    "1->0": 1,
+    "0->0": 29
+  },
+  "changed_count": 1
+}

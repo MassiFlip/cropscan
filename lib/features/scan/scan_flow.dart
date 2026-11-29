@@ -13,11 +13,15 @@ class ScanFlow extends StatefulWidget {
     required this.photos,
     required this.inference,
     required this.prototype,
+    this.fieldCollection,
+    this.resumeFieldCollection = false,
   });
 
   final PhotoSource photos;
   final InferenceService inference;
   final bool prototype;
+  final WidgetBuilder? fieldCollection;
+  final bool resumeFieldCollection;
 
   @override
   State<ScanFlow> createState() => _ScanFlowState();
@@ -40,7 +44,20 @@ class _ScanFlowState extends State<ScanFlow> {
     if (widget.inference case final DemoInferenceService demo) {
       _scenario = demo.scenario;
     }
-    _readPhoto(widget.photos.recover);
+    if (widget.resumeFieldCollection && widget.fieldCollection != null) {
+      _readingPhoto = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _openFieldCollection();
+      });
+    } else {
+      _readPhoto(widget.photos.recover);
+    }
+  }
+
+  void _openFieldCollection() {
+    final builder = widget.fieldCollection;
+    if (builder == null || _busy) return;
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: builder));
   }
 
   Future<void> _pickPhoto(PhotoOrigin origin) async {
@@ -232,6 +249,12 @@ class _ScanFlowState extends State<ScanFlow> {
                 )
               : Text(title),
           actions: [
+            if (_step == _Step.home && widget.fieldCollection != null)
+              IconButton(
+                tooltip: 'Registro de campo',
+                onPressed: _busy ? null : _openFieldCollection,
+                icon: const Icon(Icons.assignment_outlined),
+              ),
             if (modeBadge != null && !compactHeader)
               Padding(
                 padding: const EdgeInsetsDirectional.only(end: 16),

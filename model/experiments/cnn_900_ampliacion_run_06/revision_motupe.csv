@@ -1,0 +1,9 @@
+foto,dimensiones,etiqueta_documentada,grupo,decision,evidencia
+18,599x480,possible_scale,unprg_motupe,train,Hoja visible durante recolección en campo
+19,640x431,possible_scale,unprg_motupe,train,Envés de hoja con insectos visibles en campo
+20,640x434,possible_scale,unprg_motupe,train,Hojas documentadas bajo el encuadre de campo
+21,613x547,possible_scale,unprg_motupe,train,Envés de hoja en la planta según pie de foto
+22,590x412,possible_scale,unprg_motupe,train,Fruto documentado que estaba en la prueba histórica
+23,,,unprg_motupe,excluida,Pie de foto sin asignación individual suficiente
+24,640x335,possible_scale,unprg_motupe,train,Hoja en contexto de laboratorio sin borde óptico circular
+31,497x458,possible_scale,unprg_motupe,excluida,Campo circular de estereoscopio no representativo

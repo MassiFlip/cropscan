@@ -1,0 +1,120 @@
+{
+  "run03_reference": {
+    "loss": 4.770127296447754,
+    "accuracy": 0.3488371968269348,
+    "matrix_labels": [
+      "no_visible_signs",
+      "possible_scale"
+    ],
+    "matrix_true_rows_predicted_columns": [
+      [
+        29,
+        56
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "per_class": {
+      "no_visible_signs": {
+        "support": 85,
+        "precision": 1.0,
+        "recall": 0.3411764705882353,
+        "f1": 0.5087719298245614
+      },
+      "possible_scale": {
+        "support": 1,
+        "precision": 0.017543859649122806,
+        "recall": 1.0,
+        "f1": 0.034482758620689655
+      }
+    },
+    "macro_f1": 0.2716273442226255,
+    "false_positives": 56,
+    "false_negatives": 0
+  },
+  "run04_reproduced": {
+    "accuracy": 0.36046511627906974,
+    "loss": 4.57645845413208,
+    "per_class": {
+      "no_visible_signs": {
+        "support": 85,
+        "predicted": 30,
+        "precision": 1.0,
+        "recall": 0.35294117647058826,
+        "f1": 0.5217391304347826
+      },
+      "possible_scale": {
+        "support": 1,
+        "predicted": 56,
+        "precision": 0.017857142857142856,
+        "recall": 1.0,
+        "f1": 0.03508771929824561
+      }
+    },
+    "macro_f1": 0.2784134248665141,
+    "false_positives": 55,
+    "false_negatives": 0,
+    "matrix": {
+      "class_order": [
+        "no_visible_signs",
+        "possible_scale"
+      ],
+      "rows": "actual",
+      "columns": "predicted",
+      "values": [
+        [
+          30,
+          55
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  "selected_test": {
+    "accuracy": 0.4418604651162791,
+    "loss": 3.4145288467407227,
+    "per_class": {
+      "no_visible_signs": {
+        "support": 85,
+        "predicted": 37,
+        "precision": 1.0,
+        "recall": 0.43529411764705883,
+        "f1": 0.6065573770491803
+      },
+      "possible_scale": {
+        "support": 1,
+        "predicted": 49,
+        "precision": 0.02040816326530612,
+        "recall": 1.0,
+        "f1": 0.04
+      }
+    },
+    "macro_f1": 0.3232786885245902,
+    "false_positives": 48,
+    "false_negatives": 0,
+    "matrix": {
+      "class_order": [
+        "no_visible_signs",
+        "possible_scale"
+      ],
+      "rows": "actual",
+      "columns": "predicted",
+      "values": [
+        [
+          37,
+          48
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  "selected": "run05"
+}

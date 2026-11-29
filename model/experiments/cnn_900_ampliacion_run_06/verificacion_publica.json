@@ -1,0 +1,41 @@
+{
+  "repeated_weights_identical": true,
+  "repeated_validation_files_identical": true,
+  "dataset_manifest_sha256": "80b022b2988b344cdc1581c02d5b0e9edbb1b51ddb32dde9551e8f2421a3fd75",
+  "weights_sha256": "d38bf02d34d1cf8194b62e5df2520ca03d57703ad59557361e9dd4222f8c47b6",
+  "keras_sha256": "f4547ad8c893ddd745138b9b2c8e4c5f012b8dbf21cb5756784b6e42c174f97c",
+  "tflite": {
+    "format": "TFLite FP16 weights, float32 input and output",
+    "input_shape": [
+      1,
+      160,
+      160,
+      3
+    ],
+    "input_range": [
+      0,
+      255
+    ],
+    "output_shape": [
+      1,
+      2
+    ],
+    "class_order": [
+      "no_visible_signs",
+      "possible_scale"
+    ],
+    "threshold": null,
+    "bytes": 32648,
+    "sha256": "2ffd682c3347a52cef903eb77873eb5cc564979a0d21f6062fdd0aa8b5113e6a",
+    "exploratory_equivalence": {
+      "images": 7,
+      "class_changes": 0,
+      "max_absolute_error": 6.085843779146671e-06
+    }
+  },
+  "archived_checkpoint": {
+    "keras": "checkpoint_no_seleccionado.keras",
+    "tflite": "checkpoint_no_seleccionado.tflite",
+    "candidate_selected": false
+  }
+}

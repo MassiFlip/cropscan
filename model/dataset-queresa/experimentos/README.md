@@ -11,6 +11,8 @@ Ambos manifiestos documentan los archivos usados, su partición, su grupo y el l
 
 ## Fotografías del experimento v1 disponibles en GitHub
 
+El siguiente desglose describe la primera publicación de originales. Una publicación posterior agregó el corpus de 900 archivos. La revisión actual del contenido público y los permisos pendientes está en la [auditoría de publicación](../AUDITORIA_PUBLICACION.md).
+
 El índice de imágenes (custodia privada) enlaza las 98 originales del experimento v1 con hash verificado en GitHub. Incluye las ocho de validación, las 86 de prueba y cuatro de entrenamiento.
 
 | Situación de los 900 archivos de v1 | Cantidad |

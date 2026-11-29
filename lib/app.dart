@@ -9,11 +9,15 @@ class CropScanApp extends StatelessWidget {
     required this.photos,
     required this.inference,
     this.prototype = false,
+    this.fieldCollection,
+    this.resumeFieldCollection = false,
   });
 
   final PhotoSource photos;
   final InferenceService inference;
   final bool prototype;
+  final WidgetBuilder? fieldCollection;
+  final bool resumeFieldCollection;
 
   @override
   Widget build(BuildContext context) {
@@ -127,6 +131,8 @@ class CropScanApp extends StatelessWidget {
         photos: photos,
         inference: inference,
         prototype: prototype,
+        fieldCollection: fieldCollection,
+        resumeFieldCollection: resumeFieldCollection,
       ),
     );
   }

@@ -12,6 +12,8 @@ La ruta de análisis Android usa un intérprete TensorFlow Lite (LiteRT) incluid
 
 ## Entrenar y empacar el modelo
 
+CropScan mantiene dos clases. `no_visible_signs` (índice 0) requiere una hoja o fruto de palta etiquetado como sano con evidencia suficiente, sin signos visibles de queresa ni daño atribuible a otra plaga o enfermedad. `possible_scale` (índice 1) requiere queresa documentada sobre hoja o fruto de palta. Se prioriza *Hemiberlesia lataniae*. Una especie distinta requiere identificación, hospedero y compatibilidad documentados con el alcance del proyecto. Se excluyen daños inespecíficos, otros organismos y hospederos distintos de *Persea americana*. El estado `pendientes_validacion/` se usa en la ingesta y queda fuera de las clases del modelo. [Criterios y auditoría de fuentes](model/dataset-queresa/INGESTA_BINARIA.md).
+
 Para acreditar el MVP se requieren fotos autorizadas de hojas y frutos de palta Naval de Huaral, con etiquetas revisadas por un especialista y trazabilidad por unidad productiva. El conjunto debe tener al menos 600 imágenes etiquetadas y al menos 90 % con nitidez, encuadre y trazabilidad aprobados. Registra la procedencia, el permiso y la revisión de cada lote en la bitácora de campo.
 
 El CSV de entrenamiento usa las columnas `photo,label,unit,split,quality_ok`. La ruta de cada foto es relativa al CSV. Las etiquetas son `no_visible_signs` y `possible_scale`. Usa el mismo identificador de unidad productiva en todas sus fotos y asigna cada unidad a una sola partición entre `train`, `validation` y `test`, con ambas clases en cada partición. Marca `quality_ok` con `1` cuando la foto aprueba los tres criterios y con `0` en los otros casos. El entrenamiento exige al menos 300 fotos etiquetadas por clase.
@@ -50,14 +52,38 @@ Para instalar desde GitHub, busca la publicación `v0.2.0-mvp-experimental` y ab
 
 Abre **CropScan Experimental** (`pe.edu.cropscan.experimental`). Activa el modo avión y comprueba que puedes tomar una foto, cambiarla por una imagen almacenada en el dispositivo y pulsar **Ejecutar inferencia local** para ver ambas probabilidades. Usa **Demostrar el estado no concluyente** para recorrer la simulación. Consulta el [informe del MVP](docs/mvp/INFORME_MVP.md) para ver los casos de prueba y las evidencias.
 
-### Compilar y verificar la app de campo
+### Ejecutar e instalar CropScan Campo
+
+Conecta un dispositivo Android 10 o superior, o inicia un emulador. Usa el punto de entrada principal y activa el registro de campo al compilar.
 
 ```powershell
-flutter pub get
+flutter pub get --enforce-lockfile
+flutter run --dart-define=CROPSCAN_FIELD_DATA=true --dart-define=CROPSCAN_DEMO=true
+flutter build apk --release --dart-define=CROPSCAN_FIELD_DATA=true
+adb install -r build/app/outputs/flutter-apk/app-release.apk
+```
+
+Abre **CropScan Campo** (`pe.edu.cropscan.field`) y pulsa **Registro de campo** en el encabezado. Toma o importa una foto, completa los datos de procedencia y guarda el registro. Usa **Exportar paquete privado** para entregar el ZIP al responsable del dataset por un canal autorizado. El registro funciona sin conexión.
+
+### Preparar el dataset de campo
+
+Ejecuta desde la raíz con Python 3.13. Conserva los insumos y resultados en un directorio privado, por ejemplo `.tooling/field-data-private/`.
+
+```powershell
+python -m pip install Pillow==13.0.0
+python model/prepare_field_dataset.py
+python model/prepare_field_dataset.py .tooling/field-data-private/exportacion.zip --reviews .tooling/field-data-private/revisiones.csv --plan .tooling/field-data-private/protocolo.json --run06 .tooling/field-data-private/inventario_run06.csv --run06-images .tooling/field-data-private/run06
+```
+
+El primer comando del pipeline genera un diagnóstico de disponibilidad. Para preparar particiones, el equipo necesita un inventario histórico comprobable, incluido el archivo privado de la corrida 06. Proporciona `--history` si guardas el corpus histórico autorizado fuera de la ruta predeterminada. El pipeline deja las capturas pendientes cuando falta evidencia y solo congela la prueba con `--freeze-req02` cuando cumple el protocolo. [Guía de captura y preparación](model/dataset-queresa/REGISTRO_CAMPO.md) · [Estado y pruebas](model/dataset-queresa/ESTADO_DATASET_CAMPO.md) · [Auditoría de las imágenes públicas](model/dataset-queresa/AUDITORIA_PUBLICACION.md).
+
+### Pruebas de desarrollo
+
+```powershell
 flutter analyze
 flutter test
-flutter build apk --release
-adb install -r build/app/outputs/flutter-apk/app-release.apk
+python -m pip install numpy Pillow==13.0.0
+python -m unittest discover -s model/tests -v
 ```
 
 El APK usa la clave de depuración del entorno para las pruebas académicas. Para mostrar el flujo con ejemplos simulados de forma explícita, ejecuta `flutter run --dart-define=CROPSCAN_DEMO=true`. Esa ejecución se identifica en pantalla como DEMO.
@@ -65,6 +91,10 @@ El APK usa la clave de depuración del entorno para las pruebas académicas. Par
 Para la verificación del MVP, usa un Android objetivo en modo avión, con Wi-Fi y datos desactivados. Prueba una captura de cámara, una imagen guardada en galería y un caso de baja confianza con resultado «No concluyente». Comprueba que se puede reemplazar la foto, reintentar tras un error e iniciar otro análisis.
 
 Mide desde «Analizar foto» hasta el primer fotograma del resultado. El APK registra solo la duración de cada análisis completado, en milisegundos. Usa `adb logcat -v brief -s flutter` y busca `CropScan analysis_ms=`. Registra la versión del APK, el dispositivo y el promedio de al menos 30 inferencias por dispositivo objetivo. El límite es de 5 segundos en promedio.
+
+## Corridas de la CNN
+
+La corrida 05 conserva la referencia experimental. REQ-02 sigue pendiente de una evaluación independiente con palta Naval de Huaral. [Corrida 03](model/experiments/cnn_900_github_run_03/INFORME.md) · [Corrida 04](model/experiments/cnn_900_finetuning_run_04/INFORME.md) · [Corrida 05](model/experiments/cnn_900_optimizacion_run_05/INFORME.md) · [Corrida 06](model/experiments/cnn_900_ampliacion_run_06/INFORME.md) · [Inferencia conservadora](model/experiments/inferencia_conservadora/INFORME.md).
 
 ## Probar el prototipo visual como app
 

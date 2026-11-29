@@ -1,0 +1,33 @@
+{
+  "run04_false_positives": 55,
+  "score_median": 0.9994319081306458,
+  "score_at_least_0_99": 44,
+  "score_at_least_0_999": 29,
+  "healthy_test_by_background": {
+    "carton_dominante": {
+      "correct_clear": 0,
+      "false_positive": 22
+    },
+    "empaques": {
+      "correct_clear": 0,
+      "false_positive": 3
+    },
+    "neutro_claro_dominante": {
+      "correct_clear": 30,
+      "false_positive": 24
+    },
+    "panel_oscuro_y_superficie_clara": {
+      "correct_clear": 0,
+      "false_positive": 6
+    }
+  },
+  "median_luma_by_outcome": {
+    "false_positive": 132.63080441406248,
+    "correct_clear": 159.64156867187498
+  },
+  "healthy_transitions": {
+    "1->1": 48,
+    "0->0": 30,
+    "1->0": 7
+  }
+}

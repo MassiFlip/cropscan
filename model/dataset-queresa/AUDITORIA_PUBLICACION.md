@@ -1,0 +1,24 @@
+# Auditoría de imágenes públicas de CropScan
+
+Se revisó el árbol de `main` del commit `c1c3e2797d9753c65e93bbcbb77549090cbf2487` el 29 de noviembre de 2026. El inventario combina rutas de Git, manifiestos, hashes de contenido y una lectura de EXIF, XMP e IPTC en las copias locales. Se abrieron 1 019 archivos de imagen que corresponden a 920 contenidos únicos por SHA-256. El ZIP de reconstrucción de la Release contiene seis archivos de documentación, manifiestos y código, con cero fotografías. Su SHA-256 coincidió con el registrado en GitHub. [Release de reconstrucción](https://github.com/MassiFlip/cropscan/releases/tag/v0.2.0-dataset-experimental).
+
+| Ubicación | Archivos | Evidencia y pendientes |
+| --- | ---: | --- |
+| Corpus histórico en `datasets/experimental_900` | 900 | Contiene 350 originales y 550 aumentos. Hay dos grupos con limitaciones de redistribución descritas abajo. |
+| Colección en `model/dataset-queresa` | 100 | El manifiesto identifica autoría, fuente y licencia por fotografía. Las condiciones siguen aplicando a cada imagen. |
+| App y referencias de diseño | 3 | Una foto de portada y dos referencias de diseño. Falta localizar evidencia de autoría y permiso de redistribución. |
+| Evidencia del MVP | 12 | Capturas de la app y de Android. Falta confirmar la procedencia de las fotos visibles en la galería y en las vistas de resultados. |
+| Figuras de experimentos | 4 | Tres gráficas de métricas y una comparación visual que incluye originales y variantes de Casma y Chapingo. La figura comparativa requiere la misma revisión de permisos que las fotos que reproduce. |
+
+## Permisos documentados y pendientes
+
+- **Casma.** Los tres originales se atribuyen a la tesis de la UNS. La licencia CC BY-NC-ND 3.0 US permite redistribuir copias sin modificar con atribución para uso no comercial. El corpus público contiene además **444 aumentos** identificados en el manifiesto. La licencia no autoriza redistribuirlos como versiones modificadas. Falta autorización expresa para esos derivados. [Ficha de la tesis](https://alicia.concytec.gob.pe/vufind/Record/UNSR_c6bbe91c6634b538f3b1248a4e196787/Details) · [Licencia Creative Commons](https://creativecommons.org/licenses/by-nc-nd/3.0/us/).
+- **Chapingo.** El corpus público contiene **252 originales y 106 aumentos** de este lote. El catálogo local atribuye los derechos a los autores originales y no registra permiso para redistribuir las 358 imágenes. La disponibilidad de la descarga en la fuente no acredita ese permiso. Catálogo del proyecto (custodia privada) · [Ficha de origen](https://www.kaggle.com/datasets/camposfe1/clasifiacin-de-enfermedades-del-aguacatero).
+- **Agrocomputation 227 y Harvard Dataverse.** La ficha de Agrocomputation 227 indica Artistic-2.0 y el catálogo del proyecto registra las atribuciones. Harvard Dataverse figura con CC0 1.0 en el catálogo del proyecto. Queda pendiente completar el cotejo de la ficha de Harvard. [Agrocomputation 227](https://huggingface.co/datasets/jf-floresriera/agrocomputation_227_avocado_rgb_luis_castillo) · [Harvard Dataverse](https://doi.org/10.7910/DVN/Q1QO33) · [Catálogo de CropScan](README.md).
+- **Infonet Biovision, Motupe y Queensland.** El catálogo atribuye la imagen de Infonet a icipe bajo sus términos CC BY-NC-SA. La foto histórica de Motupe se atribuye a una tesis cuyo registro indica CC BY-SA 4.0. Las fotos adicionales de esa tesis usadas en la corrida 06 permanecen en custodia privada porque la edición local no se cotejó byte a byte con el depósito. La figura de Queensland se atribuye al archivo estatal de 1968. [Términos de Infonet](https://infonet-biovision.org/license) · [Ficha institucional de Motupe](https://alicia.concytec.gob.pe/vufind/Record/UPRG_250e423810ef2cbb68b691bf52ea2e2a/Details) · [Figura de Queensland](https://era.dpi.qld.gov.au/id/eprint/13249/) · [Guía estatal de copyright](https://www.qld.gov.au/recreation/arts/heritage/archives/research-guides-resources/copying).
+
+## Datos de ubicación
+
+Hay **63 contenidos únicos** de Agrocomputation 227 con latitud y longitud EXIF distintas de cero, presentes en ambas colecciones públicas. Otras 252 imágenes contienen un bloque GPS sin coordenadas distintas de cero. Esta auditoría omite ubicaciones, identificadores de parcela y listados de archivos afectados. Los metadatos deben revisarse antes de volver a distribuir una copia. Para una copia pública autorizada, se recomienda retirar coordenadas, documentar atribuciones y verificar los permisos de los derivados antes de generar hashes nuevos. El corpus histórico sirve como referencia experimental y requiere custodia separada para reproducir los hashes anteriores.
+
+Este documento registra el estado encontrado. El cambio de código y documentación no incorpora fotografías, archivos LFS, registros privados ni nuevos APK. Retirar el material que ya está en GitHub requiere una actuación separada que contemple los objetos existentes en el historial de Git y Git LFS.

@@ -1,0 +1,16 @@
+{
+  "same_keras_architecture": true,
+  "weights_after_reload_verified": true,
+  "input_rescaling_1_255": true,
+  "hard_and_soft_label_encoding_verified": true,
+  "class_weights_preserved": true,
+  "tflite_validation_images": 8,
+  "tflite_validation_max_absolute_error": 0.0002612471580505371,
+  "tflite_validation_class_changes": 0,
+  "apk_sha256_unchanged": true,
+  "corrected_by_background": {
+    "neutro_claro_dominante": 7
+  },
+  "remaining_fp_median_score": 0.9965915083885193,
+  "remaining_fp_scores_at_least_0_99": 38
+}

@@ -1,0 +1,9 @@
+# Protocolo de optimización controlada · corrida 05
+
+Se fija este protocolo antes de inferir con la corrida 05 sobre las fotos de prueba. Se parte de la arquitectura y los pesos de la corrida 04, con los mismos archivos, particiones, aumento preexistente, preprocesamiento y pesos por clase.
+
+**Hipótesis.** La exactitud de entrenamiento de 100 %, la exactitud de validación de 50 % y la pérdida alta de validación de 6,293746 justifican una prueba única de regularización contra salidas excesivamente extremas. Se suavizan las etiquetas de entrenamiento a 0,975 para la clase asignada y 0,025 para la otra. El manifiesto sigue usando las etiquetas originales. Validación y prueba se calculan con etiquetas duras. El suavizado podría reducir pérdida sin corregir el sesgo por fuente ni mejorar decisiones.
+
+**Configuración fija.** Adam nuevo con tasa 0,00001, semilla 42, lotes de 16, máximo cinco épocas y parada temprana con dos épocas de paciencia y restauración del mejor `val_loss`. Ningún cambio de capas, datos ni umbral. Se compara el mejor checkpoint con el modelo inicial. Se acepta como candidato experimental si reduce estrictamente la pérdida de validación, conserva al menos la exactitud inicial de validación y conserva la cantidad de positivos acertados allí. Si falla alguna condición, se conserva la corrida 04 y termina el ajuste, sin probar otra configuración.
+
+**Evaluación.** Se registra la selección antes de generar predicciones de prueba. Se evalúa como máximo un candidato nuevo. La corrida 04 se reproduce sobre las 86 fotos únicamente para auditar sus 55 falsos positivos y comparar pareadamente. La corrida 03 se toma de sus resultados registrados. Se usa argmax. La prueba histórica no interviene en la selección ni dará lugar a ajustes posteriores. Las ocho fotos de validación y la única positiva de prueba dan evidencia exploratoria. Se verifica el contrato TFLite solo si se elige un checkpoint nuevo.

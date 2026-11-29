@@ -1,0 +1,72 @@
+{
+    "dataset":  "datasets/experimental_900",
+    "git_commit":  "7d1b84c9688548898e17820d0074af384e4747cd",
+    "lfs":  "git-lfs/3.5.1 (GitHub; windows amd64; go 1.21.7; git e237bb3a)",
+    "lfs_pull_exit":  0,
+    "lfs_fsck":  "Git LFS fsck OK",
+    "materialized_image_count":  900,
+    "config_sha256":  "4fdf5ab27fba8e74ad55c996f2e9ce1222e21edb75e09a804157d85ad8dc53a4",
+    "requirements_sha256":  "ce270ed51d577dea0d4537c9bf6d6eb82207af4f09e8c6f053967adc5cbb406f",
+    "delta_historial_maximo_v1":  0,
+    "matriz_prueba_identica_v1":  true,
+    "tflite_sha256_identico_v1":  true,
+    "corridas":  [
+                     {
+                         "corrida":  "cnn_900_run_01",
+                         "accuracy_train":  1.0,
+                         "accuracy_validation":  0.5,
+                         "accuracy_test":  0.3488372093023256,
+                         "macro_f1":  0.2716273442226255,
+                         "false_positives":  56,
+                         "false_negatives":  0,
+                         "matrix":  [
+                                        [
+                                            29,
+                                            56
+                                        ],
+                                        [
+                                            0,
+                                            1
+                                        ]
+                                    ]
+                     },
+                     {
+                         "corrida":  "cnn_balanced_run_02",
+                         "accuracy_train":  1.0,
+                         "accuracy_validation":  0.5,
+                         "accuracy_test":  0.3372093023255814,
+                         "macro_f1":  0.2647367631618419,
+                         "false_positives":  57,
+                         "false_negatives":  0,
+                         "matrix":  [
+                                        [
+                                            28,
+                                            57
+                                        ],
+                                        [
+                                            0,
+                                            1
+                                        ]
+                                    ]
+                     },
+                     {
+                         "corrida":  "cnn_900_github_run_03",
+                         "accuracy_train":  1.0,
+                         "accuracy_validation":  0.5,
+                         "accuracy_test":  0.3488371968269348,
+                         "macro_f1":  0.2716273442226255,
+                         "false_positives":  56,
+                         "false_negatives":  0,
+                         "matrix":  [
+                                        [
+                                            29,
+                                            56
+                                        ],
+                                        [
+                                            0,
+                                            1
+                                        ]
+                                    ]
+                     }
+                 ]
+}

@@ -1,0 +1,53 @@
+{
+  "step": "complete",
+  "original_keras_sha256": "409d162e65928e97c09adcb9c141d9278b8b7e628b32e145eca9c3f1e674837c",
+  "config": {
+    "purpose": "experimental_pipeline_smoke_test",
+    "seed": 42,
+    "width": 16,
+    "epochs": 5,
+    "batch_size": 16,
+    "learning_rate": 1e-05,
+    "inter_op_threads": 2,
+    "intra_op_threads": 4,
+    "tflite_max_abs_error": 0.02,
+    "patience": 2,
+    "label_smoothing": 0.05
+  },
+  "independent_test": false,
+  "historical_test_evaluated": false,
+  "environment": {
+    "python": "3.13.5",
+    "tensorflow": "2.20.0",
+    "keras": "3.15.1",
+    "numpy": "2.5.5",
+    "matplotlib": "3.10.8",
+    "device": "CPU"
+  },
+  "groups": {
+    "chapingo_lote_estudio": "train",
+    "unprg_motupe": "train",
+    "queensland_archivo": "validation",
+    "zenodo_22645784_sin_unidades": "validation",
+    "casma_grupo_documental": "train"
+  },
+  "data_sha256": "80b022b2988b344cdc1581c02d5b0e9edbb1b51ddb32dde9551e8f2421a3fd75",
+  "generated_augmentations": 0,
+  "weights": {
+    "train": [
+      0.5138888955116272,
+      18.5
+    ],
+    "validation": [
+      0.5833333134651184,
+      3.5
+    ]
+  },
+  "initial_balanced_validation_loss": 6.9139628410339355,
+  "epochs_completed": 3,
+  "best_epoch": 1,
+  "best_balanced_validation_loss": 6.931938171386719,
+  "candidate_selected": false,
+  "candidate_weights_sha256": "d38bf02d34d1cf8194b62e5df2520ca03d57703ad59557361e9dd4222f8c47b6",
+  "total_seconds": 15.16379440005403
+}

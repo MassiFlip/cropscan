@@ -1,0 +1,18 @@
+{
+  "class_order": [
+    "no_visible_signs",
+    "possible_scale"
+  ],
+  "rows": "actual",
+  "columns": "predicted",
+  "values": [
+    [
+      30,
+      55
+    ],
+    [
+      0,
+      1
+    ]
+  ]
+}
