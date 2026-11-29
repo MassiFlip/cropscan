@@ -42,3 +42,5 @@ Android registra el canal LiteRT experimental únicamente bajo `pe.edu.cropscan.
 | El APK experimental tiene un nombre de paquete distinto | Se puede abrir por error la app normal y presentar otro flujo | Abrir **CropScan Experimental** y comprobar el aviso en la pantalla de inicio. |
 
 **Guion breve de presentación:** iniciar CropScan Experimental en modo avión, tomar una foto y mostrar su vista previa, cambiarla por una foto local de la galería, ejecutar inferencia, mostrar ambas probabilidades y pulsar **Demostrar el estado no concluyente**. Volver a las probabilidades para cerrar el recorrido.
+
+Las capturas, los registros por pantalla y el APK de esta verificación se conservan en custodia privada. Las historias de usuario y los resultados de las pruebas se documentan arriba.

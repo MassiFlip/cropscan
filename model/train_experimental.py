@@ -13,7 +13,7 @@ from time import perf_counter
 import numpy as np
 from PIL import Image, ImageOps, __version__ as pillow_version
 
-from prepare_experimental_dataset import digest, read_rows, verify
+from prepare_experimental_dataset import digest, historical_catalog, read_rows, verify
 from train import LABELS, SIZE, build_model, lite_scores
 
 
@@ -60,9 +60,9 @@ def verify_data(directory):
 
 
 def verify_published_sources(rows, integrity, build_notes):
-    sources = Path(__file__).resolve().parent / "dataset-queresa"
+    sources = historical_catalog()
     reference_path = sources / "experimentos" / "v1" / "manifest.csv"
-    record_path = CONFIG.parent / "cnn_900_run_01" / "status.json"
+    record_path = sources.parent / "experiments" / "cnn_900_run_01" / "status.json"
     record = json.loads(record_path.read_text(encoding="utf-8"))["data"]
     for key in ("manifest_sha256", "por_particion", "grupos_originales",
                 "healthy_original_exclusions", "positive_augmentations_by_origin"):

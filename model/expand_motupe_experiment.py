@@ -15,7 +15,7 @@ from PIL import Image
 
 from finetune_experimental import test_metrics, weights_sha256
 from optimize_experimental import dense_labels
-from prepare_experimental_dataset import digest, read_rows
+from prepare_experimental_dataset import digest, historical_catalog, read_rows
 from train import LABELS, lite_scores
 from train_experimental import batches, export_and_smoke_test, load_split, save_history, write_json
 
@@ -30,7 +30,7 @@ def stage_dataset(history, research, intake, output):
     rows = []
     old = read_rows(history / "manifest.csv")
     references = read_rows(research / "investigacion/manifest.csv")
-    catalog = Path(__file__).resolve().parent / "dataset-queresa"
+    catalog = historical_catalog()
     chapingo = {r["sha256"]: r for r in read_rows(catalog / "fuente-chapingo.csv")}
     previous_positive = {r["sha256"]: r for r in references if r["uso"] == "referencia_histórica"}
     by_name = {r["archivo"]: r for r in references}

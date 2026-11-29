@@ -58,3 +58,5 @@ Usa `--freeze-req02` cuando se cumpla el plan. Se registra en `frozen_req02.json
 | `estado_dataset.json` | Conteos, motivos, calidad, grupos y bloqueos |
 
 Para entrenamiento futuro se entrega al equipo de ML solamente el CSV de desarrollo y su carpeta. El custodio conserva el manifiesto completo y la prueba. Usa el manifiesto como lista de inclusión. No recorras carpetas a ciegas. Conserva una copia versionada y de solo lectura del bloqueo con el custodio antes de entrenar. El bloqueo local detecta cambios durante el uso normal y no sustituye los controles de acceso.
+
+En un clon público, proporciona el manifiesto histórico autorizado con `--history`. Sin el manifiesto o sin los archivos requeridos, se genera un diagnóstico y se conserva el bloqueo de admisión y reserva.

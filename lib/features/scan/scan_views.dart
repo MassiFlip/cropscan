@@ -127,9 +127,9 @@ class HomeView extends StatelessWidget {
           child: Stack(
             alignment: Alignment.bottomLeft,
             children: [
-              AspectRatio(
+              const AspectRatio(
                 aspectRatio: 1.72,
-                child: const DecoratedBox(
+                child: DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topRight,

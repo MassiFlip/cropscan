@@ -12,10 +12,10 @@ from zipfile import ZipFile
 
 from PIL import Image, ImageOps
 
-from prepare_experimental_dataset import digest, read_rows
+from prepare_experimental_dataset import digest, historical_catalog, read_rows
 
 
-COLLECTION = Path(__file__).resolve().parent / "dataset-queresa"
+COLLECTION = historical_catalog()
 ZENODO_RECORD = "https://zenodo.org/records/22645784"
 ZENODO_MD5 = "89b161b1b97502e5a98e6bd8cc44e280"
 HEALTHY_MEMBER = re.compile(r"AVOCADO-LEAF-DATASET/HEALTHY/(HEALTHY_\d+\.png)")

@@ -1,1 +1,1 @@
-datasets/experimental_900/** filter=lfs diff=lfs merge=lfs -text
+datasets/public_reference/images/*.png filter=lfs diff=lfs merge=lfs -text

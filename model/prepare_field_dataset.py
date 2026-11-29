@@ -87,7 +87,9 @@ def photo_quality(data, extension):
 
 def history_index(history, run06, run06_images):
     hashes, visual, tokens, missing = set(), set(), set(), []
-    historic_rows = read_csv(history)
+    historic_rows = read_csv(history) if history.is_file() else []
+    if not historic_rows:
+        missing.append("manifest_historico")
     experimental = Counter((row["particion"], row["clase"], row["tipo"]) for row in historic_rows)
     sources = [(history.parent, historic_rows), (run06_images, read_csv(run06) if run06.is_file() else [])]
     if not sources[1][1]:

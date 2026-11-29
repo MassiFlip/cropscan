@@ -48,7 +48,7 @@ flutter build apk --release --target lib/main_experimental.dart --dart-define=CR
 adb install -r build/app/outputs/flutter-apk/app-release.apk
 ```
 
-Para instalar desde GitHub, busca la publicación `v0.2.0-mvp-experimental` y abre su archivo `.apk` en un dispositivo con Android 10 o superior. Si usas `adb`, reemplaza la ruta del comando de instalación por la del APK descargado. Para actualizar desde otra instalación del mismo paquete, Android requiere que la firma coincida. [GitHub Releases](https://github.com/MassiFlip/cropscan/releases)
+Para instalar el MVP experimental, usa la compilación local indicada arriba o un APK autorizado por el equipo. Los binarios previos se conservan con su SHA-256 en custodia.
 
 Abre **CropScan Experimental** (`pe.edu.cropscan.experimental`). Activa el modo avión y comprueba que puedes tomar una foto, cambiarla por una imagen almacenada en el dispositivo y pulsar **Ejecutar inferencia local** para ver ambas probabilidades. Usa **Demostrar el estado no concluyente** para recorrer la simulación. Consulta el [informe del MVP](docs/mvp/INFORME_MVP.md) para ver los casos de prueba y las evidencias.
 
@@ -104,3 +104,7 @@ La variante **CropScan Prototipo** incluye el modelo de marcas visibles de `mode
 flutter build apk --release --dart-define=CROPSCAN_PROTOTYPE=true
 adb install -r build/app/outputs/flutter-apk/app-release.apk
 ```
+
+## Privacidad y custodia
+
+Las fotografías históricas se gestionan en custodia privada. Para repetir sus corridas, configura `CROPSCAN_HISTORICAL_CATALOG` con la ruta autorizada a `snapshot/model/dataset-queresa`. Para Campo usa los parámetros `--history`, `--run06` y `--run06-images`. El catálogo público tiene archivos y hashes distintos. [Datos de referencia](datasets/public_reference/README.md) · [Privacidad y licencias](model/dataset-queresa/PLAN_PRIVACIDAD_LICENCIAS.md).

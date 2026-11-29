@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import random
 import shutil
 from collections import Counter, defaultdict
@@ -40,6 +41,13 @@ HEALTHY_PLAN = {
     "harvard": ("harvard_lote_good", "validation"),
     "agro227": ("agro227_lote_frutos", "test"),
 }
+
+
+def historical_catalog():
+    configured = os.environ.get("CROPSCAN_HISTORICAL_CATALOG")
+    if configured:
+        return Path(configured)
+    return Path(__file__).resolve().parent / "dataset-queresa"
 
 
 def digest(path):

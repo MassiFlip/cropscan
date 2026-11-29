@@ -1,5 +1,7 @@
 # Auditoría de imágenes públicas de CropScan
 
+El [plan de privacidad y licencias](PLAN_PRIVACIDAD_LICENCIAS.md) reúne el alcance del retiro y las aprobaciones pendientes. Los conteos siguientes describen el estado de la revisión original. El nuevo catálogo usa copias sin metadatos y con SHA-256 propios. [Catálogo de referencia](../../datasets/public_reference/README.md).
+
 Se revisó el árbol de `main` del commit `c1c3e2797d9753c65e93bbcbb77549090cbf2487` el 29 de noviembre de 2026. El inventario combina rutas de Git, manifiestos, hashes de contenido y una lectura de EXIF, XMP e IPTC en las copias locales. Se abrieron 1 019 archivos de imagen que corresponden a 920 contenidos únicos por SHA-256. El ZIP de reconstrucción de la Release contiene seis archivos de documentación, manifiestos y código, con cero fotografías. Su SHA-256 coincidió con el registrado en GitHub. [Release de reconstrucción](https://github.com/MassiFlip/cropscan/releases/tag/v0.2.0-dataset-experimental).
 
 | Ubicación | Archivos | Evidencia y pendientes |
