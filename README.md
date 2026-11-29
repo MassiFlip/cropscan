@@ -34,7 +34,23 @@ Contrato Android del modelo. Entrada RGB sRGB `float32` NHWC de forma `[1, alto,
 
 ## Compilar y verificar en Android
 
-Instala Flutter, Android SDK Platform 36, NDK 28.2.13676358 y un JDK compatible con Gradle. En este workspace de Windows, puedes agregar el SDK de Flutter local al PATH con `$env:Path = "$(Resolve-Path .tooling/flutter/bin);$env:Path"`. La primera compilación necesita descargar las dependencias.
+Instala Flutter 3.50.1, Android SDK Platform 36, Build-Tools 36.0.0, Platform-Tools (`adb`), NDK 28.2.13676358 y un JDK compatible con Gradle, como JDK 21. Comprueba el entorno con `flutter doctor -v`. En Windows, si instalaste Flutter en `.tooling/flutter`, agrega su carpeta `bin` al PATH con `$env:Path = "$(Resolve-Path .tooling/flutter/bin);$env:Path"`. La primera compilación necesita descargar las dependencias. [Archivo de versiones de Flutter](https://docs.flutter.dev/install/archive)
+
+### Compilar e instalar el MVP experimental
+
+Desde la raíz del repositorio, compila el APK `0.2.0` con el punto de entrada experimental. Gradle empaca automáticamente el modelo CNN v1 incluido en el repositorio. Para instalar con `adb`, agrega `platform-tools` al PATH y conecta un teléfono con la depuración USB activada o inicia un emulador.
+
+```powershell
+flutter pub get --enforce-lockfile
+flutter build apk --release --target lib/main_experimental.dart --dart-define=CROPSCAN_EXPERIMENTAL=true --build-name=0.2.0 --build-number=2
+adb install -r build/app/outputs/flutter-apk/app-release.apk
+```
+
+Para instalar desde GitHub, busca la publicación `v0.2.0-mvp-experimental` y abre su archivo `.apk` en un dispositivo con Android 10 o superior. Si usas `adb`, reemplaza la ruta del comando de instalación por la del APK descargado. Para actualizar desde otra instalación del mismo paquete, Android requiere que la firma coincida. [GitHub Releases](https://github.com/MassiFlip/cropscan/releases)
+
+Abre **CropScan Experimental** (`pe.edu.cropscan.experimental`). Activa el modo avión y comprueba que puedes tomar una foto, cambiarla por una imagen almacenada en el dispositivo y pulsar **Ejecutar inferencia local** para ver ambas probabilidades. Usa **Demostrar el estado no concluyente** para recorrer la simulación. Consulta el [informe del MVP](docs/mvp/INFORME_MVP.md) para ver los casos de prueba y las evidencias.
+
+### Compilar y verificar la app de campo
 
 ```powershell
 flutter pub get
