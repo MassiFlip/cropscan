@@ -19,10 +19,17 @@ ROOT = Path(__file__).resolve().parents[1]
 HISTORY = ROOT / "datasets/experimental_900/manifest.csv"
 RUN06 = ROOT / "model/experiments/cnn_900_ampliacion_run_06/inventario_originales.csv"
 RUN06_IMAGES = ROOT / ".tooling/dataset-ampliacion-run06"
+RUN07 = ROOT / "model/experiments/cnn_optimizacion_run_07/inventario.csv"
+RUN07_INTAKE = ROOT / ".tooling/dataset-binario-curado/manifest.csv"
 LABELS = ("no_visible_signs", "possible_scale")
 SHA = re.compile(r"[a-f0-9]{64}")
 ENTRY = re.compile(r"records/([a-f0-9]{64})/(metadata\.json|photo\.(?:jpg|png))")
 GROUP_FIELDS = ("parcel", "session", "origin", "provenance")
+REVIEW_FIELDS = ("sha256 label condition host subject species scope_ref reviewer evidence reviewed_at "
+                 "captured_at parcel session origin provenance variety location provenance_verified "
+                 "authorization authorization_verified authorization_scope cohort history_screened framing_verified").split()
+RUN08_MINIMA = {"train": (180, 6), "validation": (40, 3), "test": (80, 12)}
+MAX_TEST_UNIT_SHARE = 0.20
 MAX_PHOTO = 24 * 1024 * 1024
 Image.MAX_IMAGE_PIXELS = 40_000_000
 
@@ -114,6 +121,39 @@ def history_index(history, run06, run06_images):
                 missing.append(f"{directory.name}/{row['archivo']}")
     tokens.discard("")
     return hashes, visual, tokens, missing, experimental
+
+
+def add_run07_history(historical, inventory, intake):
+    hashes, visual, tokens, missing, _ = historical
+    if not inventory.is_file() or not intake.is_file():
+        missing.append("inventario_run07_o_ingesta_auxiliar")
+        return
+    used = read_csv(inventory)
+    # Run 07 records 260 development originals and 86 reused historical test originals.
+    if len(used) != 346 or len({row["sha256"] for row in used}) != 346:
+        missing.append("inventario_run07_incompleto")
+        return
+    sources = {row["sha256"]: row for row in read_csv(intake)}
+    for row in used:
+        digest = row["sha256"]
+        tokens.add(key(row["grupo"]))
+        if digest in hashes:
+            continue
+        source = sources.get(digest)
+        try:
+            if not source:
+                raise ValueError
+            tokens.add(key(source["grupo_origen"]))
+            file = (intake.parent / source["archivo"]).resolve()
+            if not file.is_relative_to(intake.parent.resolve()):
+                raise ValueError
+            data = file.read_bytes()
+            if sha(data) != digest:
+                raise ValueError
+            visual.add(int(photo_quality(data, file.suffix.lower()[1:])["dhash"], 16))
+            hashes.add(digest)
+        except (OSError, ValueError, KeyError, Image.DecompressionBombError):
+            missing.append("original_auxiliar_run07_no_verificado")
 
 
 @dataclass
@@ -229,6 +269,8 @@ def verify_review(record, reviews, plan):
             or review.get("provenance_verified") != "yes"
             or any(key(review.get(name)) != key(meta.get(name)) for name in (*GROUP_FIELDS, "variety", "location"))):
         reasons.add("revision_insuficiente")
+    if plan and "units_by_split" in plan and review.get("framing_verified") != "yes":
+        reasons.add("encuadre_sin_verificar")
     if label == "possible_scale":
         species = key(review.get("species"))
         if not species or (species != "hemiberlesia lataniae" and not key(review.get("scope_ref"))):
@@ -332,6 +374,20 @@ def load_plan(path):
                    or any(type(plan[name].get(label)) is not int or plan[name][label] < 2 for label in LABELS)
                    for name in ("min_originals", "min_independent_groups"))):
         raise ValueError("Protocolo REQ-02 incompleto: se requieren mínimos por clase y fecha prospectiva")
+    if "units_by_split" in plan:
+        units = plan["units_by_split"]
+        splits = {"train", "validation", "test"}
+        if (not isinstance(units, dict) or units.keys() != splits
+                or any(not isinstance(group, list) or not group or any(
+                    not isinstance(unit, str) or not key(unit) for unit in group) for group in units.values())):
+            raise ValueError("Lista de unidades incompleta o inválida")
+        all_units = [key(unit) for group in units.values() for unit in group]
+        if len(all_units) != len(set(all_units)):
+            raise ValueError("Unidad productiva repetida en el protocolo")
+        if any(min(plan[name][label] for label in LABELS) < floor for name, floor in zip(
+            ("min_originals", "min_independent_groups"), RUN08_MINIMA["test"]
+        )):
+            raise ValueError("La reserva de la corrida 08 exige al menos 80 originales y 12 grupos por clase")
     return plan
 
 
@@ -341,6 +397,32 @@ def by_class(rows):
 
 def independent_by_class(rows):
     return {label: len({row.group for row in rows if row.review["label"] == label}) for label in LABELS}
+
+
+def prepare_review_batch(records, destination):
+    """Export pending, technically eligible originals inside a private ZIP."""
+    candidates = [row for row in records if row.reasons == {"sin_revision_especializada"}]
+    if destination.exists():
+        raise ValueError("El lote de revisión ya existe. Usa un nombre nuevo")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    table = io.StringIO(newline="")
+    writer = csv.DictWriter(table, fieldnames=REVIEW_FIELDS)
+    writer.writeheader()
+    with zipfile.ZipFile(destination, "x") as archive:
+        try:
+            for row in sorted(candidates, key=lambda item: item.digest):
+                data = row.read_photo()
+                if sha(data) != row.digest:
+                    raise ValueError("SHA-256 cambió durante la exportación para revisión")
+                archive.writestr(f"originales/{row.digest}.{row.photo.rsplit('.', 1)[-1]}", data)
+                writer.writerow({"sha256": row.digest, **{name: row.meta[name] for name in (
+                    *GROUP_FIELDS, "variety", "location", "authorization", "captured_at")}})
+            archive.writestr("revisiones.csv", table.getvalue().encode("utf-8-sig"))
+        except BaseException:
+            archive.close()
+            destination.unlink()
+            raise
+    return len(candidates)
 
 
 def reservation(records, path, plan_path, plan, missing_history, freeze):
@@ -356,6 +438,14 @@ def reservation(records, path, plan_path, plan, missing_history, freeze):
             for label in LABELS:
                 if counts[label] < plan[name][label]:
                     blockers.append(f"{name}_insuficiente:{label}")
+        if "units_by_split" in plan:
+            if len({key(row.meta["origin"]) for row in candidates}) != len(candidates):
+                blockers.append("origen_repetido_en_prueba")
+            for label, size in by_class(candidates).items():
+                largest = max(Counter(key(row.meta["parcel"]) for row in candidates
+                                      if row.review["label"] == label).values(), default=0)
+                if largest > MAX_TEST_UNIT_SHARE * size:
+                    blockers.append(f"concentracion_por_unidad:{label}")
     fingerprint = {
         row.digest: sha(json.dumps(
             {"group": row.group, "metadata": row.meta, "review": row.review},
@@ -384,6 +474,9 @@ def reservation(records, path, plan_path, plan, missing_history, freeze):
 def build_dataset(args):
     historical = history_index(args.history, args.run06, args.run06_images)
     reviews, plan = registry(args.reviews), load_plan(args.plan)
+    history07 = bool((plan and "units_by_split" in plan) or getattr(args, "screen_run07", False))
+    if history07:
+        add_run07_history(historical, getattr(args, "run07", RUN07), getattr(args, "run07_intake", RUN07_INTAKE))
     imports = defaultdict(list)
     for package in sorted({path.resolve() for path in args.inputs}):
         for row in import_package(package):
@@ -403,6 +496,17 @@ def build_dataset(args):
             verify_review(row, reviews, plan)
         records.append(row)
     groups = group_and_check(records, historical)
+    units = {key(unit): split for split, members in (plan or {}).get("units_by_split", {}).items()
+             for unit in members}
+    if units:
+        for group in groups.values():
+            planned = {units.get(key(row.meta.get("parcel"))) for row in group}
+            for row in group:
+                split = units.get(key(row.meta.get("parcel")))
+                if not split or len(planned) != 1:
+                    row.reasons.add("grupo_fuera_del_plan_o_cruce_entre_particiones")
+                elif row.review and (split == "test") != (row.review.get("cohort") == "req02"):
+                    row.reasons.add("cohorte_incompatible_con_plan")
     if historical[3]:
         for row in records:
             if not row.broken:
@@ -411,8 +515,13 @@ def build_dataset(args):
     reserved, blockers = reservation(records, args.out / "frozen_req02.json", args.plan,
                                      plan, historical[3], args.freeze_req02)
     accepted = [row for row in records if not row.reasons]
-    reserve_development([[row for row in group if not row.reasons and row.review["cohort"] == "development"]
-                         for group in groups.values()])
+    if units:
+        for row in accepted:
+            if row.review["cohort"] == "development":
+                row.split = units[key(row.meta["parcel"])]
+    else:
+        reserve_development([[row for row in group if not row.reasons and row.review["cohort"] == "development"]
+                             for group in groups.values()])
     rows = []
     for row in records:
         materialized = ""
@@ -481,6 +590,9 @@ def build_dataset(args):
                 row.digest for row in records if row.quality and not row.quality["flags"]
             }),
             "alertas": dict(Counter(flag for row in records for flag in row.quality.get("flags", []))),
+            "calidad_encuadre_trazabilidad_aprobados": len({
+                row.digest for row in accepted if row.review.get("framing_verified") == "yes"
+            }),
         },
         "motivos": dict(Counter(reason for row in records for reason in sorted(row.reasons))),
         "particiones": {split: by_class([row for row in accepted if row.split == split])
@@ -490,7 +602,10 @@ def build_dataset(args):
         "req02_prueba_reservada": not blockers,
         "req02_pendientes": blockers,
         "inventario_historico_no_verificado": historical[3],
+        "historial_run07_verificado": history07 and not historical[3],
     }
+    if review_out := getattr(args, "review_out", None):
+        report["lote_revision_originales"] = prepare_review_batch(records, review_out)
     (args.out / "estado_dataset.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return report
@@ -500,11 +615,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", nargs="*", type=Path, help="ZIP privados o directorios con records/")
     parser.add_argument("--reviews", type=Path, help="CSV del registro de revisión especializada")
+    parser.add_argument("--review-out", type=Path, help="Nuevo ZIP privado de originales aptos pendientes")
     parser.add_argument("--plan", type=Path, help="Protocolo prospectivo REQ-02")
     parser.add_argument("--out", type=Path, default=ROOT / ".tooling/field-data-private/prepared")
     parser.add_argument("--history", type=Path, default=HISTORY)
     parser.add_argument("--run06", type=Path, default=RUN06)
     parser.add_argument("--run06-images", type=Path, default=RUN06_IMAGES)
+    parser.add_argument("--screen-run07", action="store_true", help="Coteja también el inventario de la corrida 07")
+    parser.add_argument("--run07", type=Path, default=RUN07)
+    parser.add_argument("--run07-intake", type=Path, default=RUN07_INTAKE)
     parser.add_argument("--freeze-req02", action="store_true")
     try:
         print(json.dumps(build_dataset(parser.parse_args()), ensure_ascii=False, indent=2))

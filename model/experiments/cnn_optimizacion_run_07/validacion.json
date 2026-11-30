@@ -1,0 +1,982 @@
+{
+  "principal": {
+    "cnn05_publicada": {
+      "threshold_possible_scale": 0.5,
+      "accuracy": 0.14285714285714285,
+      "macro_f1": 0.125,
+      "per_class": {
+        "no_visible_signs": {
+          "support": 6,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "possible_scale": {
+          "support": 1,
+          "precision": 0.14285714285714285,
+          "recall": 1.0,
+          "f1": 0.25
+        }
+      },
+      "matrix": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "false_positives": 6,
+      "false_negatives": 0,
+      "balanced_log_loss": 6.913962975339273,
+      "brier": 0.8571414839099424,
+      "by_origin": {
+        "queensland": {
+          "support": 1,
+          "accuracy": 1.0,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        "rungwe": {
+          "support": 6,
+          "accuracy": 0.0,
+          "false_positives": 6,
+          "false_negatives": 0
+        }
+      }
+    },
+    "cnn05_ajustada": {
+      "threshold_possible_scale": 0.0,
+      "accuracy": 0.14285714285714285,
+      "macro_f1": 0.125,
+      "per_class": {
+        "no_visible_signs": {
+          "support": 6,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "possible_scale": {
+          "support": 1,
+          "precision": 0.14285714285714285,
+          "recall": 1.0,
+          "f1": 0.25
+        }
+      },
+      "matrix": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "false_positives": 6,
+      "false_negatives": 0,
+      "balanced_log_loss": 6.913962975339273,
+      "brier": 0.8571414839099424,
+      "by_origin": {
+        "queensland": {
+          "support": 1,
+          "accuracy": 1.0,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        "rungwe": {
+          "support": 6,
+          "accuracy": 0.0,
+          "false_positives": 6,
+          "false_negatives": 0
+        }
+      }
+    },
+    "tratamientos": {
+      "originales": {
+        "at_0_5": {
+          "threshold_possible_scale": 0.5,
+          "accuracy": 0.14285714285714285,
+          "macro_f1": 0.125,
+          "per_class": {
+            "no_visible_signs": {
+              "support": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "possible_scale": {
+              "support": 1,
+              "precision": 0.14285714285714285,
+              "recall": 1.0,
+              "f1": 0.25
+            }
+          },
+          "matrix": [
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "false_positives": 6,
+          "false_negatives": 0,
+          "balanced_log_loss": 0.6932863284469583,
+          "brier": 0.25085127130829427,
+          "by_origin": {
+            "queensland": {
+              "support": 1,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "rungwe": {
+              "support": 6,
+              "accuracy": 0.0,
+              "false_positives": 6,
+              "false_negatives": 0
+            }
+          }
+        },
+        "ajustada": {
+          "threshold_possible_scale": 0.0,
+          "accuracy": 0.14285714285714285,
+          "macro_f1": 0.125,
+          "per_class": {
+            "no_visible_signs": {
+              "support": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "possible_scale": {
+              "support": 1,
+              "precision": 0.14285714285714285,
+              "recall": 1.0,
+              "f1": 0.25
+            }
+          },
+          "matrix": [
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "false_positives": 6,
+          "false_negatives": 0,
+          "balanced_log_loss": 0.6932863284469583,
+          "brier": 0.25085127130829427,
+          "by_origin": {
+            "queensland": {
+              "support": 1,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "rungwe": {
+              "support": 6,
+              "accuracy": 0.0,
+              "false_positives": 6,
+              "false_negatives": 0
+            }
+          }
+        },
+        "best_epoch": 1,
+        "epochs_completed": 5
+      },
+      "aumento_7e4": {
+        "at_0_5": {
+          "threshold_possible_scale": 0.5,
+          "accuracy": 0.14285714285714285,
+          "macro_f1": 0.125,
+          "per_class": {
+            "no_visible_signs": {
+              "support": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "possible_scale": {
+              "support": 1,
+              "precision": 0.14285714285714285,
+              "recall": 1.0,
+              "f1": 0.25
+            }
+          },
+          "matrix": [
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "false_positives": 6,
+          "false_negatives": 0,
+          "balanced_log_loss": 0.6937879437928638,
+          "brier": 0.25122787722699363,
+          "by_origin": {
+            "queensland": {
+              "support": 1,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "rungwe": {
+              "support": 6,
+              "accuracy": 0.0,
+              "false_positives": 6,
+              "false_negatives": 0
+            }
+          }
+        },
+        "ajustada": {
+          "threshold_possible_scale": 0.0,
+          "accuracy": 0.14285714285714285,
+          "macro_f1": 0.125,
+          "per_class": {
+            "no_visible_signs": {
+              "support": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "possible_scale": {
+              "support": 1,
+              "precision": 0.14285714285714285,
+              "recall": 1.0,
+              "f1": 0.25
+            }
+          },
+          "matrix": [
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "false_positives": 6,
+          "false_negatives": 0,
+          "balanced_log_loss": 0.6937879437928638,
+          "brier": 0.25122787722699363,
+          "by_origin": {
+            "queensland": {
+              "support": 1,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "rungwe": {
+              "support": 6,
+              "accuracy": 0.0,
+              "false_positives": 6,
+              "false_negatives": 0
+            }
+          }
+        },
+        "best_epoch": 1,
+        "epochs_completed": 5
+      },
+      "aumento_3e4": {
+        "at_0_5": {
+          "threshold_possible_scale": 0.5,
+          "accuracy": 0.14285714285714285,
+          "macro_f1": 0.125,
+          "per_class": {
+            "no_visible_signs": {
+              "support": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "possible_scale": {
+              "support": 1,
+              "precision": 0.14285714285714285,
+              "recall": 1.0,
+              "f1": 0.25
+            }
+          },
+          "matrix": [
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "false_positives": 6,
+          "false_negatives": 0,
+          "balanced_log_loss": 0.6934658128749536,
+          "brier": 0.2508299470729988,
+          "by_origin": {
+            "queensland": {
+              "support": 1,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "rungwe": {
+              "support": 6,
+              "accuracy": 0.0,
+              "false_positives": 6,
+              "false_negatives": 0
+            }
+          }
+        },
+        "ajustada": {
+          "threshold_possible_scale": 0.0,
+          "accuracy": 0.14285714285714285,
+          "macro_f1": 0.125,
+          "per_class": {
+            "no_visible_signs": {
+              "support": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "possible_scale": {
+              "support": 1,
+              "precision": 0.14285714285714285,
+              "recall": 1.0,
+              "f1": 0.25
+            }
+          },
+          "matrix": [
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "false_positives": 6,
+          "false_negatives": 0,
+          "balanced_log_loss": 0.6934658128749536,
+          "brier": 0.2508299470729988,
+          "by_origin": {
+            "queensland": {
+              "support": 1,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "rungwe": {
+              "support": 6,
+              "accuracy": 0.0,
+              "false_positives": 6,
+              "false_negatives": 0
+            }
+          }
+        },
+        "best_epoch": 1,
+        "epochs_completed": 5
+      },
+      "periferia_7e4": {
+        "at_0_5": {
+          "threshold_possible_scale": 0.5,
+          "accuracy": 0.14285714285714285,
+          "macro_f1": 0.125,
+          "per_class": {
+            "no_visible_signs": {
+              "support": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "possible_scale": {
+              "support": 1,
+              "precision": 0.14285714285714285,
+              "recall": 1.0,
+              "f1": 0.25
+            }
+          },
+          "matrix": [
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "false_positives": 6,
+          "false_negatives": 0,
+          "balanced_log_loss": 0.6936838037121091,
+          "brier": 0.25117260405317715,
+          "by_origin": {
+            "queensland": {
+              "support": 1,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "rungwe": {
+              "support": 6,
+              "accuracy": 0.0,
+              "false_positives": 6,
+              "false_negatives": 0
+            }
+          }
+        },
+        "ajustada": {
+          "threshold_possible_scale": 0.0,
+          "accuracy": 0.14285714285714285,
+          "macro_f1": 0.125,
+          "per_class": {
+            "no_visible_signs": {
+              "support": 6,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "possible_scale": {
+              "support": 1,
+              "precision": 0.14285714285714285,
+              "recall": 1.0,
+              "f1": 0.25
+            }
+          },
+          "matrix": [
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "false_positives": 6,
+          "false_negatives": 0,
+          "balanced_log_loss": 0.6936838037121091,
+          "brier": 0.25117260405317715,
+          "by_origin": {
+            "queensland": {
+              "support": 1,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "rungwe": {
+              "support": 6,
+              "accuracy": 0.0,
+              "false_positives": 6,
+              "false_negatives": 0
+            }
+          }
+        },
+        "best_epoch": 1,
+        "epochs_completed": 5
+      }
+    }
+  },
+  "invertida": {
+    "cnn05_publicada": {
+      "threshold_possible_scale": 0.5,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "no_visible_signs": {
+          "support": 252,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "possible_scale": {
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "matrix": [
+        [
+          252,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "false_positives": 0,
+      "false_negatives": 0,
+      "balanced_log_loss": 0.00040162127587636397,
+      "brier": 2.2296270692452267e-08,
+      "by_origin": {
+        "casma": {
+          "support": 1,
+          "accuracy": 1.0,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        "chapingo": {
+          "support": 252,
+          "accuracy": 1.0,
+          "false_positives": 0,
+          "false_negatives": 0
+        }
+      }
+    },
+    "cnn05_ajustada": {
+      "threshold_possible_scale": 0.5002283994108438,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "no_visible_signs": {
+          "support": 252,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "possible_scale": {
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "matrix": [
+        [
+          252,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "false_positives": 0,
+      "false_negatives": 0,
+      "balanced_log_loss": 0.00040162127587636397,
+      "brier": 2.2296270692452267e-08,
+      "by_origin": {
+        "casma": {
+          "support": 1,
+          "accuracy": 1.0,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        "chapingo": {
+          "support": 252,
+          "accuracy": 1.0,
+          "false_positives": 0,
+          "false_negatives": 0
+        }
+      }
+    },
+    "tratamientos": {
+      "originales": {
+        "at_0_5": {
+          "threshold_possible_scale": 0.5,
+          "accuracy": 0.003952569169960474,
+          "macro_f1": 0.003937007874015748,
+          "per_class": {
+            "no_visible_signs": {
+              "support": 252,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "possible_scale": {
+              "support": 1,
+              "precision": 0.003952569169960474,
+              "recall": 1.0,
+              "f1": 0.007874015748031496
+            }
+          },
+          "matrix": [
+            [
+              0,
+              252
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "false_positives": 252,
+          "false_negatives": 0,
+          "balanced_log_loss": 0.6932748867357506,
+          "brier": 0.2516606945153551,
+          "by_origin": {
+            "casma": {
+              "support": 1,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "chapingo": {
+              "support": 252,
+              "accuracy": 0.0,
+              "false_positives": 252,
+              "false_negatives": 0
+            }
+          }
+        },
+        "ajustada": {
+          "threshold_possible_scale": 0.0,
+          "accuracy": 0.003952569169960474,
+          "macro_f1": 0.003937007874015748,
+          "per_class": {
+            "no_visible_signs": {
+              "support": 252,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "possible_scale": {
+              "support": 1,
+              "precision": 0.003952569169960474,
+              "recall": 1.0,
+              "f1": 0.007874015748031496
+            }
+          },
+          "matrix": [
+            [
+              0,
+              252
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "false_positives": 252,
+          "false_negatives": 0,
+          "balanced_log_loss": 0.6932748867357506,
+          "brier": 0.2516606945153551,
+          "by_origin": {
+            "casma": {
+              "support": 1,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "chapingo": {
+              "support": 252,
+              "accuracy": 0.0,
+              "false_positives": 252,
+              "false_negatives": 0
+            }
+          }
+        },
+        "best_epoch": 1,
+        "epochs_completed": 5
+      },
+      "aumento_7e4": {
+        "at_0_5": {
+          "threshold_possible_scale": 0.5,
+          "accuracy": 0.003952569169960474,
+          "macro_f1": 0.003937007874015748,
+          "per_class": {
+            "no_visible_signs": {
+              "support": 252,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "possible_scale": {
+              "support": 1,
+              "precision": 0.003952569169960474,
+              "recall": 1.0,
+              "f1": 0.007874015748031496
+            }
+          },
+          "matrix": [
+            [
+              0,
+              252
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "false_positives": 252,
+          "false_negatives": 0,
+          "balanced_log_loss": 0.6931116205656819,
+          "brier": 0.25093826092295235,
+          "by_origin": {
+            "casma": {
+              "support": 1,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "chapingo": {
+              "support": 252,
+              "accuracy": 0.0,
+              "false_positives": 252,
+              "false_negatives": 0
+            }
+          }
+        },
+        "ajustada": {
+          "threshold_possible_scale": 0.5009781420230865,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "no_visible_signs": {
+              "support": 252,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "possible_scale": {
+              "support": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "matrix": [
+            [
+              252,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "false_positives": 0,
+          "false_negatives": 0,
+          "balanced_log_loss": 0.6931116205656819,
+          "brier": 0.25093826092295235,
+          "by_origin": {
+            "casma": {
+              "support": 1,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "chapingo": {
+              "support": 252,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            }
+          }
+        },
+        "best_epoch": 1,
+        "epochs_completed": 5
+      },
+      "aumento_3e4": {
+        "at_0_5": {
+          "threshold_possible_scale": 0.5,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "no_visible_signs": {
+              "support": 252,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "possible_scale": {
+              "support": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "matrix": [
+            [
+              252,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "false_positives": 0,
+          "false_negatives": 0,
+          "balanced_log_loss": 0.692948357583859,
+          "brier": 0.24981201548214596,
+          "by_origin": {
+            "casma": {
+              "support": 1,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "chapingo": {
+              "support": 252,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            }
+          }
+        },
+        "ajustada": {
+          "threshold_possible_scale": 0.4999603033065796,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "no_visible_signs": {
+              "support": 252,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "possible_scale": {
+              "support": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "matrix": [
+            [
+              252,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "false_positives": 0,
+          "false_negatives": 0,
+          "balanced_log_loss": 0.692948357583859,
+          "brier": 0.24981201548214596,
+          "by_origin": {
+            "casma": {
+              "support": 1,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "chapingo": {
+              "support": 252,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            }
+          }
+        },
+        "best_epoch": 1,
+        "epochs_completed": 5
+      },
+      "periferia_7e4": {
+        "at_0_5": {
+          "threshold_possible_scale": 0.5,
+          "accuracy": 0.003952569169960474,
+          "macro_f1": 0.003937007874015748,
+          "per_class": {
+            "no_visible_signs": {
+              "support": 252,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "possible_scale": {
+              "support": 1,
+              "precision": 0.003952569169960474,
+              "recall": 1.0,
+              "f1": 0.007874015748031496
+            }
+          },
+          "matrix": [
+            [
+              0,
+              252
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "false_positives": 252,
+          "false_negatives": 0,
+          "balanced_log_loss": 0.6931133764969358,
+          "brier": 0.2509144511009038,
+          "by_origin": {
+            "casma": {
+              "support": 1,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "chapingo": {
+              "support": 252,
+              "accuracy": 0.0,
+              "false_positives": 252,
+              "false_negatives": 0
+            }
+          }
+        },
+        "ajustada": {
+          "threshold_possible_scale": 0.500952959060669,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "per_class": {
+            "no_visible_signs": {
+              "support": 252,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "possible_scale": {
+              "support": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "matrix": [
+            [
+              252,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "false_positives": 0,
+          "false_negatives": 0,
+          "balanced_log_loss": 0.6931133764969358,
+          "brier": 0.2509144511009038,
+          "by_origin": {
+            "casma": {
+              "support": 1,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            },
+            "chapingo": {
+              "support": 252,
+              "accuracy": 1.0,
+              "false_positives": 0,
+              "false_negatives": 0
+            }
+          }
+        },
+        "best_epoch": 1,
+        "epochs_completed": 5
+      }
+    }
+  }
+}

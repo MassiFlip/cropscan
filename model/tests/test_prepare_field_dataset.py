@@ -168,6 +168,41 @@ class FieldDatasetTest(unittest.TestCase):
         self.assertIn("cohortes_en_conflicto", manifest[other]["motivos"])
         self.assertEqual(manifest[first]["grupo"], manifest[other]["grupo"])
 
+    def test_review_batch_only_exports_technically_eligible_unreviewed_originals(self):
+        pending, folder = self.capture(81, review=False)
+        self.capture(82)
+        self.capture(83, review=False, authorization="")
+        self.capture(10001, review=False)
+        self.args.review_out = self.root / "review.zip"
+        report = self.run_pipeline()
+        self.assertEqual(report["lote_revision_originales"], 1)
+        with zipfile.ZipFile(self.args.review_out) as archive:
+            photo_path = f"originales/{pending}.png"
+            self.assertEqual(set(archive.namelist()), {photo_path, "revisiones.csv"})
+            self.assertEqual(archive.read(photo_path), (folder / "photo.png").read_bytes())
+            review, = csv.DictReader(archive.read("revisiones.csv").decode("utf-8-sig").splitlines())
+            self.assertEqual(review["sha256"], pending)
+            for field in ("label", "evidence", "reviewer", "framing_verified"):
+                self.assertEqual(review[field], "")
+        with self.assertRaisesRegex(ValueError, "lote de revisión ya existe"):
+            self.run_pipeline()
+
+    def test_explicit_units_keep_connected_captures_out_of_different_splits(self):
+        plan = json.loads(self.plan.read_bytes())
+        plan.update(units_by_split={"train": ["p91"], "validation": ["p92"], "test": ["p93"]},
+                    min_originals=dict.fromkeys(LABELS, 80), min_independent_groups=dict.fromkeys(LABELS, 12))
+        self.plan.write_text(json.dumps(plan), encoding="utf-8")
+        self.args.run07 = self.root / "missing-run07.csv"
+        first, _ = self.capture(91, session="same-session")
+        second, _ = self.capture(92, LABELS[1], session="same-session")
+        for row in self.reviews:
+            row["framing_verified"] = "yes"
+        report = self.run_pipeline()
+        self.assertFalse(report["req02_prueba_reservada"])
+        for digest in (first, second):
+            self.assertIn("cruce_entre_particiones", self.manifest()[digest]["motivos"])
+            self.assertEqual(self.manifest()[digest]["particion"], "")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -32,3 +32,9 @@ replay_pid*.log
 /model/experiments/cnn_900_ampliacion_run_06/verificacion_checkpoint.json
 /model/experiments/inferencia_conservadora/predicciones.csv
 /model/experiments/inferencia_conservadora/roi_manual.csv
+
+# Inventarios individuales y candidatos en custodia de la corrida 07
+/model/experiments/cnn_optimizacion_run_07/inventario.csv
+/model/experiments/cnn_optimizacion_run_07/predicciones_*.csv
+/model/experiments/cnn_optimizacion_run_07/*.keras
+/model/experiments/cnn_optimizacion_run_07/*.tflite

@@ -1,0 +1,215 @@
+{
+  "fondo_test_archivado": [
+    {
+      "fondo": "carton_dominante",
+      "total": 22,
+      "fp05": 22,
+      "fp07": 22,
+      "mediana_p05": 0.9961773753166199
+    },
+    {
+      "fondo": "empaques",
+      "total": 3,
+      "fp05": 3,
+      "fp07": 3,
+      "mediana_p05": 0.9994450211524963
+    },
+    {
+      "fondo": "neutro_claro_dominante",
+      "total": 54,
+      "fp05": 17,
+      "fp07": 54,
+      "mediana_p05": 0.12206637486815453
+    },
+    {
+      "fondo": "panel_oscuro_y_superficie_clara",
+      "total": 6,
+      "fp05": 6,
+      "fp07": 6,
+      "mediana_p05": 0.9948425590991974
+    }
+  ],
+  "falsos_positivos_05": {
+    "p1": {
+      "min": 0.9170717000961304,
+      "median": 0.9965915083885193,
+      "max": 0.9999864101409912
+    },
+    "p1_mayor_o_igual_0_99": 38
+  },
+  "puntuaciones_historicas": {
+    "p_queresa_cnn05": {
+      "min": 0.0023015509359538555,
+      "median": 0.9723193347454071,
+      "max": 0.9999864101409912
+    },
+    "p_queresa_cnn07": {
+      "min": 0.500286340713501,
+      "median": 0.5004623234272003,
+      "max": 0.5008233189582825
+    }
+  },
+  "perturbaciones_validacion_principal": {
+    "cnn05": {
+      "periferia_neutralizada": {
+        "variacion_absoluta": {
+          "min": 0.0,
+          "median": 1.1920928955078125e-07,
+          "max": 0.0007338523864746094
+        },
+        "por_origen": {
+          "queensland": {
+            "min": 0.0007338523864746094,
+            "median": 0.0007338523864746094,
+            "max": 0.0007338523864746094
+          },
+          "rungwe": {
+            "min": 0.0,
+            "median": 1.1920928955078125e-07,
+            "max": 2.384185791015625e-07
+          }
+        }
+      },
+      "brillo_menos_8_pct": {
+        "variacion_absoluta": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0011469125747680664
+        },
+        "por_origen": {
+          "queensland": {
+            "min": 0.0011469125747680664,
+            "median": 0.0011469125747680664,
+            "max": 0.0011469125747680664
+          },
+          "rungwe": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 1.1920928955078125e-07
+          }
+        }
+      },
+      "brillo_mas_8_pct": {
+        "variacion_absoluta": {
+          "min": 0.0,
+          "median": 1.1920928955078125e-07,
+          "max": 0.002993285655975342
+        },
+        "por_origen": {
+          "queensland": {
+            "min": 0.002993285655975342,
+            "median": 0.002993285655975342,
+            "max": 0.002993285655975342
+          },
+          "rungwe": {
+            "min": 0.0,
+            "median": 1.1920928955078125e-07,
+            "max": 1.1920928955078125e-07
+          }
+        }
+      },
+      "perfil_srgb_y_alfa_sobre_negro": {
+        "variacion_absoluta": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 1.1920928955078125e-07
+        },
+        "por_origen": {
+          "queensland": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "rungwe": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 1.1920928955078125e-07
+          }
+        }
+      }
+    },
+    "cnn07": {
+      "periferia_neutralizada": {
+        "variacion_absoluta": {
+          "min": 4.76837158203125e-07,
+          "median": 5.2034854888916016e-05,
+          "max": 5.6803226470947266e-05
+        },
+        "por_origen": {
+          "queensland": {
+            "min": 4.76837158203125e-07,
+            "median": 4.76837158203125e-07,
+            "max": 4.76837158203125e-07
+          },
+          "rungwe": {
+            "min": 3.4689903259277344e-05,
+            "median": 5.272030830383301e-05,
+            "max": 5.6803226470947266e-05
+          }
+        }
+      },
+      "brillo_menos_8_pct": {
+        "variacion_absoluta": {
+          "min": 1.8477439880371094e-06,
+          "median": 6.318092346191406e-06,
+          "max": 5.4776668548583984e-05
+        },
+        "por_origen": {
+          "queensland": {
+            "min": 5.4776668548583984e-05,
+            "median": 5.4776668548583984e-05,
+            "max": 5.4776668548583984e-05
+          },
+          "rungwe": {
+            "min": 1.8477439880371094e-06,
+            "median": 4.798173904418945e-06,
+            "max": 2.6047229766845703e-05
+          }
+        }
+      },
+      "brillo_mas_8_pct": {
+        "variacion_absoluta": {
+          "min": 3.159046173095703e-06,
+          "median": 6.67572021484375e-06,
+          "max": 5.173683166503906e-05
+        },
+        "por_origen": {
+          "queensland": {
+            "min": 5.173683166503906e-05,
+            "median": 5.173683166503906e-05,
+            "max": 5.173683166503906e-05
+          },
+          "rungwe": {
+            "min": 3.159046173095703e-06,
+            "median": 5.5730342864990234e-06,
+            "max": 2.5510787963867188e-05
+          }
+        }
+      },
+      "perfil_srgb_y_alfa_sobre_negro": {
+        "variacion_absoluta": {
+          "min": 0.0,
+          "median": 8.344650268554688e-07,
+          "max": 2.9802322387695312e-06
+        },
+        "por_origen": {
+          "queensland": {
+            "min": 0.0,
+            "median": 0.0,
+            "max": 0.0
+          },
+          "rungwe": {
+            "min": 2.980232238769531e-07,
+            "median": 1.043081283569336e-06,
+            "max": 2.9802322387695312e-06
+          }
+        }
+      }
+    }
+  },
+  "ejemplo_intervalo_recall": {
+    "aciertos": 75,
+    "positivos_independientes": 80,
+    "wilson_inferior_95": 0.8618985123272557
+  }
+}

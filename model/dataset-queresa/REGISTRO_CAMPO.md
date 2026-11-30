@@ -30,17 +30,20 @@ En un clon público, usa `--run06` y `--run06-images` para señalar el inventari
 
 Se admiten varios ZIP o directorios con `records/`. Para repetir una exportación tras registrar una revisión, usa la versión más reciente del mismo registro. Si entregas dos copias con los mismos bytes y metadatos contradictorios, se busca el conflicto y se conservan pendientes. Si quieres cambiar la etiqueta propuesta, el registro especializado puede confirmar una etiqueta distinta con la evidencia correspondiente.
 
+`--review-out` crea un ZIP privado nuevo con los originales que superaron los filtros y cuyo único pendiente es la revisión especializada. Incluye `revisiones.csv` con SHA-256 y metadatos de campo. Los campos de decisión quedan en blanco. El especialista devuelve al custodio únicamente las filas completadas. El manifiesto de ingesta conserva los estados y motivos de todas las capturas. Consulta el flujo con controles de la [corrida 08](PREPARACION_CORRIDA_08.md).
+
 ### Registro especializado
 
 Usa una fila por SHA-256. El responsable debe cotejar físicamente la autorización y la evidencia original del especialista antes de completar este CSV. Las referencias son códigos verificables mediante documentación privada.
 
 ```csv
-sha256,label,condition,host,subject,species,scope_ref,reviewer,evidence,reviewed_at,captured_at,parcel,session,origin,provenance,variety,location,provenance_verified,authorization,authorization_verified,authorization_scope,cohort,history_screened
+sha256,label,condition,host,subject,species,scope_ref,reviewer,evidence,reviewed_at,captured_at,parcel,session,origin,provenance,variety,location,provenance_verified,authorization,authorization_verified,authorization_scope,cohort,history_screened,framing_verified
 ```
 
 - Las etiquetas válidas son `no_visible_signs` con `healthy_reviewed` y `possible_scale` con `documented_scale`. El especialista confirma el hospedero `Persea americana` y el órgano `fruit` o `leaf`. Para queresa registra la especie con evidencia. Si difiere de *Hemiberlesia lataniae*, adjunta la referencia de aprobación de alcance en `scope_ref`. En sana se requiere descartar signos visibles de otras plagas o daños incompatibles.
 - Completa las fechas con zona horaria y coteja variedad, ubicación, origen, parcela, sesión y procedencia. Marca `provenance_verified` y `authorization_verified` con `yes` después de verificar las pruebas. Usa `development`, `req02` o `both` para `authorization_scope`, según el alcance de uso autorizado.
 - Asigna `cohort` como `development` o `req02` antes de entrenar. Para REQ-02, el responsable comprueba la independencia respecto a todo lo usado anteriormente, incluyendo las unidades productivas y las imágenes cercanas. Registra ese cotejo en la evidencia y usa `history_screened=yes`. Las coincidencias de SHA, similitudes, procedencia y grupo con inventarios históricos provocan exclusión conservadora.
+- Para la corrida 08 anota `framing_verified=yes` si el órgano y la zona examinada tienen encuadre suficiente. Usa `parcel` como código de la unidad productiva completa. El `protocolo.json` aprobado debe incluir `units_by_split` con los códigos de `train`, `validation` y `test`. El pipeline respeta esa asignación, comprueba que la cohorte coincida y coteja también el material de la 07. [Protocolo de captura y evaluación](PROTOCOLO_CAPTURA_REQ02.md).
 
 ### Separación de la prueba
 

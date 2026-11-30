@@ -1,0 +1,44 @@
+{
+  "estado": "completado",
+  "segundos": 60.813255499931984,
+  "seleccion": {
+    "configuracion": "aumento_3e4",
+    "sha256_keras": "20cd1eb927fd9c2ed01d8bc6b9787cbfb66446a81fe647902f830f6121219d81",
+    "umbral_cnn07": 0.0,
+    "umbral_cnn05_validacion": 0.0,
+    "criterio_exportacion": false,
+    "seleccion_solo_validacion": true,
+    "test_historico_leido_antes": false
+  },
+  "tflite": null,
+  "historico_originales_y_derivados_positivos": [
+    {
+      "tipo": "aumentada",
+      "etiqueta_fuente": "Fiorinia fiorinae",
+      "cantidad": 296
+    },
+    {
+      "tipo": "aumentada",
+      "etiqueta_fuente": "Hemiberlesia lataniae",
+      "cantidad": 148
+    },
+    {
+      "tipo": "original",
+      "etiqueta_fuente": "Armoured scales on avocado fruit",
+      "cantidad": 1
+    },
+    {
+      "tipo": "original",
+      "etiqueta_fuente": "Fiorinia fiorinae",
+      "cantidad": 2
+    },
+    {
+      "tipo": "original",
+      "etiqueta_fuente": "Hemiberlesia lataniae",
+      "cantidad": 3
+    }
+  ],
+  "req02_acreditado": false,
+  "validacion_independiente_de_campo": false,
+  "modelo_android_actualizado": false
+}

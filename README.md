@@ -94,7 +94,9 @@ Mide desde «Analizar foto» hasta el primer fotograma del resultado. El APK reg
 
 ## Corridas de la CNN
 
-La corrida 05 conserva la referencia experimental. REQ-02 sigue pendiente de una evaluación independiente con palta Naval de Huaral. [Corrida 03](model/experiments/cnn_900_github_run_03/INFORME.md) · [Corrida 04](model/experiments/cnn_900_finetuning_run_04/INFORME.md) · [Corrida 05](model/experiments/cnn_900_optimizacion_run_05/INFORME.md) · [Corrida 06](model/experiments/cnn_900_ampliacion_run_06/INFORME.md) · [Inferencia conservadora](model/experiments/inferencia_conservadora/INFORME.md).
+La CNN 05 sigue como referencia experimental. En la misma prueba histórica, obtuvo un F1 macro de 0,3233 y 48 falsos positivos entre 85 sanas. La CNN 07 obtuvo 0,0115 y 85 falsos positivos. REQ-02 sigue pendiente de una evaluación independiente con palta Naval de Huaral. [Corrida 03](model/experiments/cnn_900_github_run_03/INFORME.md) · [Corrida 04](model/experiments/cnn_900_finetuning_run_04/INFORME.md) · [Corrida 05](model/experiments/cnn_900_optimizacion_run_05/INFORME.md) · [Corrida 06](model/experiments/cnn_900_ampliacion_run_06/INFORME.md) · [Corrida 07](model/experiments/cnn_optimizacion_run_07/INFORME.md) · [Inferencia conservadora](model/experiments/inferencia_conservadora/INFORME.md).
+
+La preparación de la corrida 08 incluye lotes privados para revisión agronómica, separación por unidad productiva y código de comparación con MobileNetV3Small. El entrenamiento requiere originales verificados y un acta de prueba congelada. [Preparación de la corrida 08](model/dataset-queresa/PREPARACION_CORRIDA_08.md) · [Protocolo de captura](model/dataset-queresa/PROTOCOLO_CAPTURA_REQ02.md).
 
 ## Probar el prototipo visual como app
 

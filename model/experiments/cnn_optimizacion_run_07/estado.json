@@ -1,0 +1,48 @@
+{
+  "estado": "completado",
+  "seed": 42,
+  "max_epochs": 15,
+  "patience": 4,
+  "tf": "2.20.0",
+  "keras": "3.15.1",
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "pillow": "13.0.0",
+  "reference_sha256": "409d162e65928e97c09adcb9c141d9278b8b7e628b32e145eca9c3f1e674837c",
+  "config": {
+    "originales": [
+      0.001,
+      0.0,
+      0.0,
+      false,
+      false
+    ],
+    "aumento_7e4": [
+      0.0007,
+      0.0001,
+      0.04,
+      true,
+      false
+    ],
+    "aumento_3e4": [
+      0.0003,
+      0.0001,
+      0.04,
+      true,
+      false
+    ],
+    "periferia_7e4": [
+      0.0007,
+      0.0001,
+      0.04,
+      true,
+      true
+    ]
+  },
+  "sha256_inputs": {
+    "0_manifest.csv": "0409e71a0d7cc5e75c5376c454afff4dfffe3a776565dbf7e3716ceb65fb42d5",
+    "1_fuente-chapingo.csv": "40f037a5a508ce6476d2c63e658f46193d7f6f4fdfc9ea009ad8bdc58d185e29",
+    "2_manifest.csv": "1765c6571eb9eb1d1480a1e40d14aeeedef3d5174e4f3362139a7833cd675f78",
+    "3_manifest.csv": "e8a0fd57146ae366fc06ec2c41073121b7966ad7fb7554fd4cdcd6030d290552"
+  }
+}

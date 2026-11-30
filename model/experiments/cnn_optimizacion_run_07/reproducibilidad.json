@@ -1,0 +1,9 @@
+{
+  "peso_identico": true,
+  "diferencia_maxima_validacion": 0.0,
+  "umbral_identico": true,
+  "epoca_seleccionada": 1,
+  "epocas_ejecutadas": 5,
+  "cnn05_hashes_verificados": true,
+  "imagenes_de_test_reabiertas": false
+}

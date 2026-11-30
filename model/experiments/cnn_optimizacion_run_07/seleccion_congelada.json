@@ -1,0 +1,9 @@
+{
+  "configuracion": "aumento_3e4",
+  "sha256_keras": "20cd1eb927fd9c2ed01d8bc6b9787cbfb66446a81fe647902f830f6121219d81",
+  "umbral_cnn07": 0.0,
+  "umbral_cnn05_validacion": 0.0,
+  "criterio_exportacion": false,
+  "seleccion_solo_validacion": true,
+  "test_historico_leido_antes": false
+}
