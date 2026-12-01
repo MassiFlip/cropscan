@@ -9,7 +9,7 @@
         android:allowBackup="false"
         android:icon="@drawable/ic_cropscan">
         <activity
-            android:name=".MainActivity"
+            android:name="${cropscanActivity}"
             android:exported="true"
             android:launchMode="singleTop"
             android:taskAffinity=""

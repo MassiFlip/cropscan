@@ -1,0 +1,42 @@
+{
+  "semilla": 2026,
+  "apk_verificacion_oculto_local": true,
+  "referencias": 56,
+  "prueba": 30,
+  "matriz_pc": [
+    [
+      28,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "matriz_android": [
+    [
+      28,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "predicciones_distintas": 0,
+  "delta_max_abs_logit": 6.579453808885916e-06,
+  "paridad": true,
+  "api": "36",
+  "abi": "x86_64",
+  "offline": {
+    "airplane_mode_on": "1",
+    "wifi_on": "0",
+    "mobile_data": "0"
+  },
+  "segundos_total_inferencia": 27.004,
+  "sha256_recursos": {
+    "fusion-dino.onnx": "83141175ec78b4ff9a2bb58a4c7c264ba0054d1c2e122e5a8114b79a8d4179ea",
+    "fusion-head.json": "b856ccac6049eae02e154a2de0f1b2db3a58834db036ed9788e9dfe139eb0e00",
+    "fusion-mobile.tflite": "3dee1200d83cede1c85997df2fc3bbfd987a5dcf9fdaa24324569f83a0f7add2"
+  }
+}

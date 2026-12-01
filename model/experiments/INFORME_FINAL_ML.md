@@ -2,7 +2,9 @@
 
 **Informe universitario de Gerencia de Proyectos · 28 de noviembre de 2026**
 
-**Alcance actual.** CropScan Experimental demostró en un emulador Android el flujo de captura o selección de una foto, inferencia sin Internet y visualización de las dos salidas del modelo. El estado no concluyente se verificó mediante una simulación identificada en pantalla. La evidencia disponible acredita el funcionamiento técnico del MVP académico. La evaluación agronómica y el cumplimiento de las metas del modelo de campo siguen pendientes. Se conserva v1 como referencia experimental y como modelo del APK de demostración. V2 queda archivada para comparación.
+**Alcance del MVP.** CropScan Experimental demostró en un emulador Android el flujo de captura o selección de una foto, inferencia sin Internet y visualización de las dos salidas del modelo. El estado no concluyente se verificó mediante una simulación identificada en pantalla. El APK estable sigue usando v1. La CNN 05 se conserva como respaldo experimental.
+
+**Actualización del 30 de noviembre de 2026.** La fusión C10 reprodujo F1 macro **0,8661** y recall de queresa **88,89 %** sobre el lote histórico, con referencias sanas de la misma procedencia. Con fuentes completas reservadas se obtuvo F1 macro **0,7483** y recall **88,89 %** mediante `dino_centro/C1`. El motor Android coincidió en 30 de 30 decisiones con PC tras calibrar con 56 referencias separadas. Las 75 filas de la calibración y las matrices están disponibles junto con instrucciones para repetir y compilar la variante separada. REQ-02 sigue pendiente de una evaluación agronómica independiente en campo. [Resultados de Fusión C10](fusion_c10/README.md).
 
 ## 1. Objetivos previstos y estado
 

@@ -1,0 +1,154 @@
+{
+  "repo": "FabulousFabStar/cropscan-experimentos",
+  "commit": "16c1bcced09408111dba859f13a59f0ac3391520",
+  "modelo": "fusion_local/C10",
+  "margen": 0.0,
+  "repeticiones": [
+    {
+      "fotos": 482,
+      "aciertos": 478,
+      "exactitud": 0.991701244813278,
+      "positivos_reales": 18,
+      "positivos_detectados": 16,
+      "recall_queresa": 0.8888888888888888,
+      "sanas_reales": 464,
+      "falsos_positivos": 2,
+      "f1_macro": 0.9422892720306513,
+      "tasa_falsas_alarmas": 0.004310344827586207,
+      "semilla": 42,
+      "coincide_csv_publicado": true,
+      "matriz": [
+        [
+          462,
+          2
+        ],
+        [
+          2,
+          16
+        ]
+      ]
+    },
+    {
+      "fotos": 482,
+      "aciertos": 476,
+      "exactitud": 0.9875518672199171,
+      "positivos_reales": 18,
+      "positivos_detectados": 16,
+      "recall_queresa": 0.8888888888888888,
+      "sanas_reales": 464,
+      "falsos_positivos": 4,
+      "f1_macro": 0.917812890758213,
+      "tasa_falsas_alarmas": 0.008620689655172414,
+      "semilla": 1729,
+      "coincide_csv_publicado": true,
+      "matriz": [
+        [
+          460,
+          4
+        ],
+        [
+          2,
+          16
+        ]
+      ]
+    },
+    {
+      "fotos": 482,
+      "aciertos": 477,
+      "exactitud": 0.9896265560165975,
+      "positivos_reales": 18,
+      "positivos_detectados": 17,
+      "recall_queresa": 0.9444444444444444,
+      "sanas_reales": 464,
+      "falsos_positivos": 4,
+      "f1_macro": 0.9331947331947332,
+      "tasa_falsas_alarmas": 0.008620689655172414,
+      "semilla": 7,
+      "coincide_csv_publicado": true,
+      "matriz": [
+        [
+          460,
+          4
+        ],
+        [
+          1,
+          17
+        ]
+      ]
+    },
+    {
+      "fotos": 482,
+      "aciertos": 478,
+      "exactitud": 0.991701244813278,
+      "positivos_reales": 18,
+      "positivos_detectados": 16,
+      "recall_queresa": 0.8888888888888888,
+      "sanas_reales": 464,
+      "falsos_positivos": 2,
+      "f1_macro": 0.9422892720306513,
+      "tasa_falsas_alarmas": 0.004310344827586207,
+      "semilla": 314,
+      "coincide_csv_publicado": true,
+      "matriz": [
+        [
+          462,
+          2
+        ],
+        [
+          2,
+          16
+        ]
+      ]
+    },
+    {
+      "fotos": 482,
+      "aciertos": 471,
+      "exactitud": 0.9771784232365145,
+      "positivos_reales": 18,
+      "positivos_detectados": 16,
+      "recall_queresa": 0.8888888888888888,
+      "sanas_reales": 464,
+      "falsos_positivos": 9,
+      "f1_macro": 0.8661212534403959,
+      "tasa_falsas_alarmas": 0.01939655172413793,
+      "semilla": 2026,
+      "coincide_csv_publicado": true,
+      "matriz": [
+        [
+          455,
+          9
+        ],
+        [
+          2,
+          16
+        ]
+      ]
+    }
+  ],
+  "comparacion_tabla_completa": {
+    "filas": 75,
+    "filas_identicas": 75
+  },
+  "sha256": {
+    "tabla_local": "dc387d5554af281cb7ff977ad592e6434f00dd94abf9b5bb2c605cbd07c3537f",
+    "tabla_publicada": "42e2f7ea1b8847f1a7b78935c318ad7776eb3f9e3dc50a9b0333eefc348d3522",
+    "zip_reconstruccion": "3e149d711def78fce1b10ec4e0f91cda8db9700c77bd752923bc95658bf1cfca",
+    "script_calibracion": "cdb9479244418d7dc6b43a4e7aed7cbffc633cc5172f8a8e71211fe1ed1012de",
+    "pesos_dinov2": "83141175ec78b4ff9a2bb58a4c7c264ba0054d1c2e122e5a8114b79a8d4179ea",
+    "pesos_mobilenetv2": "c0c3f76d93fa3fd6580652a45618618a220fced18babf65774ed169de0432ad5",
+    "pesos_mobilenetv3small": "002803a73df2ab65425267ee2082d1ec213b6aa9716f19ac1a1ed5361239c5f6"
+  },
+  "python": "3.13.5",
+  "versiones": {
+    "keras": "3.15.1",
+    "jax": "0.12.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "Pillow": "13.0.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "imagenes_historicas_verificadas": 900
+}

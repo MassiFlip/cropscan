@@ -1,0 +1,21 @@
+{
+  "orden": ["no_visible_signs", "possible_scale"],
+  "filas": "etiqueta real",
+  "columnas": "prediccion",
+  "calibracion_local": {
+    "modelo": "fusion_local/C10",
+    "margen": 0.0,
+    "semilla": 2026,
+    "matriz": [[455, 9], [2, 16]],
+    "f1_macro": 0.8661212534403959,
+    "recall_queresa": 0.8888888888888888
+  },
+  "fuentes_reservadas": {
+    "modelo": "dino_centro/C1",
+    "regla": "mejor_validacion",
+    "matriz": [[1347, 29], [2, 16]],
+    "f1_macro": 0.7482801805737586,
+    "recall_queresa": 0.8888888888888888
+  },
+  "req02": "pendiente de validacion independiente en campo"
+}

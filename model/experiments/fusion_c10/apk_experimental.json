@@ -1,0 +1,19 @@
+{
+  "paquete": "pe.edu.cropscan.fusion",
+  "version": "0.2.0+3",
+  "bytes": 211060645,
+  "sha256": "d18132e7b76849c99457f23f8a5e46e9d3f4a9b9a6bfca5bf81a07f8fc1f04a1",
+  "abi": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "android_api_minima": 29,
+  "permiso_internet": false,
+  "permiso_estado_red": false,
+  "fotos_paridad_incluidas": false,
+  "recursos_coinciden_paridad": true,
+  "probado_en_dispositivo_fisico": false,
+  "flutter_analyze_sin_hallazgos": true,
+  "pruebas_flutter": 20,
+  "pruebas_python": 17
+}
